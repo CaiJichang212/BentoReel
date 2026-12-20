@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic automated verification & architecture lint suite for BentoReel (bento-reel).
+"""Deterministic automated verification & architecture lint suite for BentoReel.
 
 Prints a single compact JSON summary on stdout and exits 0 iff ALL checks pass.
 """
@@ -873,7 +873,7 @@ def check_golden_posters(scripts_dir: Path, golden_dir: Path, out_dir: Path) -> 
 
 def main(argv: list[str] | None = None) -> int:
     t0 = time.perf_counter()
-    parser = argparse.ArgumentParser(description="Automated verification & architecture lint suite for BentoReel (bento-reel).")
+    parser = argparse.ArgumentParser(description="Automated verification & architecture lint suite for BentoReel.")
     parser.add_argument("--out-dir", default="/tmp/bentoreel_verify", help="Output directory for test artifacts")
     parser.add_argument("--golden-dir", default=None, help="Optional directory of real 2K Bento posters (*.jpg/*.png)")
     args = parser.parse_args(argv)

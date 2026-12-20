@@ -1,5 +1,5 @@
 ---
-name: bento-reel
+name: bentoreel
 description: 生成暖白 Apple-style Bento Grid（#F7F6F2）科普全套或单件发布资产：3:4 2K 自适应 Bento 海报、逐卡聚焦循环 GIF、1080p 24fps 单次极客配音同步字幕短视频、B 站 16:9+4:3 双尺寸 2K 封面及空降时间戳文案。Use when 用户要求制作 Apple-style Bento 干货海报/小红书知识卡片、海报转聚焦 GIF、配音图解科普短视频、B 站高点击双封面与标题标签简介，或将技术笔记/考据转化为图文视频套组。Do NOT use when 用户仅需纯文字问答、影视剧长片剪辑解说（Remotion/SRT 管线）、常规 PPT/Word/Excel 办公文档、交互式 Web 应用或无关科普图解的通用生图。
 ---
 # BentoReel（格映）

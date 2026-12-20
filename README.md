@@ -12,10 +12,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
-    <a href="https://github.com/CaiJichang212/bento-reel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/bento-reel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
-    <a href="https://github.com/CaiJichang212/bento-reel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/bento-reel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/BentoReel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/BentoReel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/FFmpeg-Zero--Copy_Pipe-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
   </p>
@@ -83,8 +83,8 @@ flowchart LR
 
 ### 2. 获取仓库（或作为 Agent Skill 挂载）
 ```bash
-git clone https://github.com/CaiJichang212/bento-reel.git
-cd bento-reel
+git clone https://github.com/CaiJichang212/BentoReel.git
+cd BentoReel
 ```
 
 ### 3. 一键运行端到端验证套件
@@ -124,7 +124,7 @@ python3 scripts/episode_template.py --self-test
 ### 项目目录结构
 
 ```text
-bento-reel/
+BentoReel/
 ├── SKILL.md                               # 4 回合高并发 DAG 规范与规则-强制矩阵
 ├── README.md                              # 简体中文文档
 ├── README_EN.md                           # English documentation
@@ -157,10 +157,10 @@ bento-reel/
 
 | 版本 | 核心里程碑 |
 | :--- | :--- |
-| **[`v2.2`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2)** | 品牌全面升级为 **BentoReel（格映）**（slug `bento-reel`）；核心 Python 视频引擎包与 CLI 重命名为 `bentoreel`（`python3 -m bentoreel`）；同步升级双语文档、模板与防回归校验 |
-| **[`v2.1`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.1)** | 将核心视频引擎拆分为 7 模块无环 DAG 包（现 `bentoreel`）并新增统一 CLI 与 `episode_template.py`；GIF 升级 Dual-Cue + 2D XY-Cut 自适应 `3~6+` 卡寻界；新增 `verify_suite.py` 自动化验证套件 |
-| **[`v2.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.0)** | 重构为 4 回合高并发 DAG + L3 按需参考文档；引入代数零越界排版、全局 DP 声学定轴、两级缓存与 24fps ROI 动效管道、内存流 GIF 编码 |
-| **[`v1.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v1.0)** | 首个完整版本发布，建立暖白 Bento 海报、聚焦 GIF 与 1080p 配音科普短视频基础工作流 |
+| **[`v2.2`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2)** | 品牌全面升级为 **BentoReel（格映）**；核心 Python 视频引擎包与 CLI 重命名为 `bentoreel`（`python3 -m bentoreel`）；同步升级双语文档、模板与防回归校验 |
+| **[`v2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.1)** | 将核心视频引擎拆分为 7 模块无环 DAG 包（现 `bentoreel`）并新增统一 CLI 与 `episode_template.py`；GIF 升级 Dual-Cue + 2D XY-Cut 自适应 `3~6+` 卡寻界；新增 `verify_suite.py` 自动化验证套件 |
+| **[`v2.0`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.0)** | 重构为 4 回合高并发 DAG + L3 按需参考文档；引入代数零越界排版、全局 DP 声学定轴、两级缓存与 24fps ROI 动效管道、内存流 GIF 编码 |
+| **[`v1.0`](https://github.com/CaiJichang212/BentoReel/releases/tag/v1.0)** | 首个完整版本发布，建立暖白 Bento 海报、聚焦 GIF 与 1080p 配音科普短视频基础工作流 |
 
 ---
 
@@ -174,7 +174,7 @@ python3 scripts/verify_suite.py
 
 如果这个项目对你的内容创作或 Agent 工作流有帮助，欢迎点一颗 **Star ⭐** 支持持续迭代！
 
-[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/bento-reel&type=Date)](https://star-history.com/#CaiJichang212/bento-reel&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/BentoReel&type=Date)](https://star-history.com/#CaiJichang212/BentoReel&Date)
 
 ---
 

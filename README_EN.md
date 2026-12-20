@@ -12,10 +12,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
-    <a href="https://github.com/CaiJichang212/bento-reel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/bento-reel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
-    <a href="https://github.com/CaiJichang212/bento-reel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/bento-reel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/BentoReel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/BentoReel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/FFmpeg-Zero--Copy_Pipe-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
   </p>
@@ -83,8 +83,8 @@ flowchart LR
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/CaiJichang212/bento-reel.git
-cd bento-reel
+git clone https://github.com/CaiJichang212/BentoReel.git
+cd BentoReel
 ```
 
 ### 3. Run the Verification Suite
@@ -124,7 +124,7 @@ python3 scripts/episode_template.py --self-test
 ### Repository Tree
 
 ```text
-bento-reel/
+BentoReel/
 ├── SKILL.md                               # 4-turn DAG workflow & rule-enforcement matrix
 ├── README.md                              # Simplified Chinese documentation
 ├── README_EN.md                           # English documentation
@@ -157,10 +157,10 @@ bento-reel/
 
 | Version | Highlights |
 | :--- | :--- |
-| **[`v2.2`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2)** | Rebranded to **BentoReel (`bento-reel`)**; renamed the core Python video engine package & CLI from `bento_video_kit` to `bentoreel` (`python3 -m bentoreel`); updated bilingual docs, templates, and architecture lint guards |
-| **[`v2.1`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.1)** | Modularized the video engine into a 7-module acyclic DAG package (now `bentoreel`) with unified CLI & `episode_template.py`; upgraded GIF engine to Dual-Cue + 2D XY-Cut adaptive `3–6+` card detection; added `verify_suite.py` |
-| **[`v2.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.0)** | Upgraded to 4-turn concurrent DAG + L3 references; added algebraic layout, global DP beat alignment, two-tier caching, 24fps ROI animation, and in-memory GIF streaming |
-| **[`v1.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v1.0)** | Initial release with warm-white Bento poster spec, spotlight GIF script, and 1080p video kit |
+| **[`v2.2`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2)** | Rebranded to **BentoReel**; renamed the core Python video engine package & CLI from `bento_video_kit` to `bentoreel` (`python3 -m bentoreel`); updated bilingual docs, templates, and architecture lint guards |
+| **[`v2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.1)** | Modularized the video engine into a 7-module acyclic DAG package (now `bentoreel`) with unified CLI & `episode_template.py`; upgraded GIF engine to Dual-Cue + 2D XY-Cut adaptive `3–6+` card detection; added `verify_suite.py` |
+| **[`v2.0`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.0)** | Upgraded to 4-turn concurrent DAG + L3 references; added algebraic layout, global DP beat alignment, two-tier caching, 24fps ROI animation, and in-memory GIF streaming |
+| **[`v1.0`](https://github.com/CaiJichang212/BentoReel/releases/tag/v1.0)** | Initial release with warm-white Bento poster spec, spotlight GIF script, and 1080p video kit |
 
 ---
 
@@ -174,7 +174,7 @@ python3 scripts/verify_suite.py
 
 If this project helps your creative or AI Agent workflow, please consider giving it a **Star ⭐**!
 
-[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/bento-reel&type=Date)](https://star-history.com/#CaiJichang212/bento-reel&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/BentoReel&type=Date)](https://star-history.com/#CaiJichang212/BentoReel&Date)
 
 ---
 
