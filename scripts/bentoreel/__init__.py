@@ -1,4 +1,4 @@
-"""bento_video_kit — Modular 1080p Bento video engine (1-hop public API & lazy Pillow/Cairo loader)."""
+"""bentoreel — Modular 1080p BentoReel video engine (1-hop public API & lazy Pillow/Cairo loader)."""
 
 import importlib
 

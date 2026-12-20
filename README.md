@@ -1,10 +1,10 @@
 <div align="center">
-  <h1>Bento Explainer Suite</h1>
+  <h1>BentoReel（格映）</h1>
   <p>
-    <strong>面向 AI Agent 的暖白 Apple-style Bento Grid 科普多模态生产套件：一键交付 2K 海报、自适应聚焦 GIF、1080p 配音短视频与 B 站双封面发布包</strong>
+    <strong>把硬核文档，一键变成 Apple 级暖白 Bento 科普海报、聚焦 GIF、1080p 配音短片与 B 站双封面发布包</strong>
   </p>
   <p>
-    <em>An Apple-style warm-white Bento Grid explainer production suite for AI Agents — 2K adaptive posters, 2D XY-Cut spotlight GIFs, 1080p DP-aligned narrated videos, and dual-ratio Bilibili covers.</em>
+    <em>Turn technical notes and official docs into Apple-style warm-white Bento posters, 2D XY-Cut spotlight GIFs, 1080p DP-aligned narrated reels, and dual-ratio Bilibili covers.</em>
   </p>
 
   <p>
@@ -12,10 +12,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v2.1"><img src="https://img.shields.io/badge/Version-v2.1-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
-    <a href="https://github.com/CaiJichang212/bento-explainer-suite/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/bento-explainer-suite?style=flat-square&logo=github" alt="GitHub Stars" /></a>
-    <a href="https://github.com/CaiJichang212/bento-explainer-suite/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/bento-explainer-suite?style=flat-square&logo=git" alt="GitHub Forks" /></a>
+    <a href="https://github.com/CaiJichang212/bento-reel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/bento-reel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
+    <a href="https://github.com/CaiJichang212/bento-reel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/bento-reel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/FFmpeg-Zero--Copy_Pipe-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
   </p>
@@ -40,7 +40,7 @@
 
 - **按需裁剪路由 + 4 回合高并发 DAG**：支持「仅海报」「仅海报+GIF」「仅视频」「全套交付」按需裁剪；无依赖重资产同轮并发生成，配套 `MUST` 质量红线与 `IF-1` ~ `IF-6` 条件触发门禁。
 - **Dual-Cue + 2D XY-Cut 自适应 GIF 聚焦引擎**：彻底摆脱固定 2×2 四宫格限制，原生检测 `3~6+` 张对称与异形卡片（`1+2`、`2×2`、`1|2` Row-Span、`2+3`、`3×2`）及可选底栏；全内存单通道 FFmpeg 管道压制（零临时 PNG 刷盘），并在末格输出 `[BOX-AUDIT]` 框线核验拼图。
-- **7 模块无环 DAG 视频引擎（`bento_video_kit`）**：
+- **7 模块无环 DAG 视频引擎（`bentoreel`）**：
   - **代数零越界排版**：`layout_vstack` / `layout_hstack` / `layout_grid` / `layout_bento` + `draw_pill_flow` + `assert_inside` 代数求解坐标，彻底消除元素撞边与中英混排断词碎裂。
   - **声学定轴与前置门禁**：`check-beats` 静态拦截未转写符号与违禁字形；`validate_tts_wav` + 对称 Viterbi DP 真实静音定轴 + 尾部 `1.2s` 垫片，拒绝按字数占比线性硬切；支持 `splice-wav` 静音窗交叉淡化局部补录。
   - **两级缓存 + 真零拷贝压制 + 24fps ROI 动效**：静态片段走零拷贝流直出，动态路由/进度条/粒子片段按需挂载 `roi_animator` / `CairoViewport` 并自动启用码率护栏（`-crf 20 -maxrate 2M -bufsize 4M`）。
@@ -64,7 +64,7 @@ flowchart LR
 <a id="benchmarks"></a>
 ## ⚡ 实战效能对比
 
-| 维度 | 传统人工 / 脚本拼接痛点 | Bento Explainer Suite v2.1 |
+| 维度 | 传统人工 / 脚本拼接痛点 | BentoReel（格映）v2.2 |
 | :--- | :--- | :--- |
 | **海报转聚焦 GIF 测界** | 写死四宫格比例，遇到异形/5 卡/无底栏海报必跨区吞字 | Dual-Cue + 2D XY-Cut 自适应检测 `3~6+` 卡，5 类拓扑回归 `mean_iou = 1.0` |
 | **GIF 帧合成与 I/O** | 落地数百张临时 PNG 再调 FFmpeg，磁盘 I/O 高且易残留 | 全内存 `rawvideo` 单通道管道压制，零临时帧 + 末格 `[BOX-AUDIT]` 核验 |
@@ -83,8 +83,8 @@ flowchart LR
 
 ### 2. 获取仓库（或作为 Agent Skill 挂载）
 ```bash
-git clone https://github.com/CaiJichang212/bento-explainer-suite.git
-cd bento-explainer-suite
+git clone https://github.com/CaiJichang212/bento-reel.git
+cd bento-reel
 ```
 
 ### 3. 一键运行端到端验证套件
@@ -95,7 +95,7 @@ python3 scripts/verify_suite.py
 ### 4. 常用单步命令示例
 ```bash
 # 1) 静态校验双轨讲稿 beats.json 并导出 TTS 口播纯文本
-PYTHONPATH=scripts python3 -m bento_video_kit check-beats beats.json --emit-tts-text tts.txt
+PYTHONPATH=scripts python3 -m bentoreel check-beats beats.json --emit-tts-text tts.txt
 
 # 2) 将 3:4 Bento 海报转为自适应逐卡聚焦 GIF（并生成 BOX-AUDIT 拼图）
 python3 scripts/animate_bento_poster_gif.py --poster poster.jpg --out poster_focus.gif --workdir work/
@@ -110,9 +110,9 @@ python3 scripts/episode_template.py --self-test
 ## 🔧 CLI 工具链与目录结构
 
 <details>
-<summary><strong>点击展开：bento_video_kit CLI 子命令速查、核心 API 与项目目录树</strong></summary>
+<summary><strong>点击展开：bentoreel CLI 子命令速查、核心 API 与项目目录树</strong></summary>
 
-### `python3 -m bento_video_kit <subcommand>`
+### `python3 -m bentoreel <subcommand>`
 
 | 子命令 | 关键参数 | 核心作用（统一输出单行 JSON 摘要） |
 | :--- | :--- | :--- |
@@ -124,7 +124,7 @@ python3 scripts/episode_template.py --self-test
 ### 项目目录结构
 
 ```text
-bento-explainer-suite/
+bento-reel/
 ├── SKILL.md                               # 4 回合高并发 DAG 规范与规则-强制矩阵
 ├── README.md                              # 简体中文文档
 ├── README_EN.md                           # English documentation
@@ -136,7 +136,7 @@ bento-explainer-suite/
     ├── animate_bento_poster_gif.py        # Dual-Cue + 2D XY-Cut 自适应聚焦 GIF 引擎
     ├── episode_template.py                # 1080p 短视频可执行标准模板（含自测模式）
     ├── verify_suite.py                    # 架构 Lint + 5 拓扑 GIF + 音视频端到端验证套件
-    └── bento_video_kit/                   # 7 模块无环 DAG 视频引擎包
+    └── bentoreel/                         # 7 模块无环 DAG 视频引擎包
         ├── __init__.py                    # 单跳全量 API 签名与 Pillow/Cairo 懒加载入口
         ├── __main__.py                    # 统一 JSON CLI 入口
         ├── theme.py                       # 暖白调色板、双 OS 字体探测、安全字形与边界断言
@@ -157,9 +157,10 @@ bento-explainer-suite/
 
 | 版本 | 核心里程碑 |
 | :--- | :--- |
-| **[`v2.1`](https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v2.1)** | 将 `bento_video_kit` 拆分为 7 模块无环 DAG 包并新增统一 CLI 与 `episode_template.py`；GIF 升级 Dual-Cue + 2D XY-Cut 自适应 `3~6+` 卡寻界；新增 `verify_suite.py` 自动化验证套件 |
-| **[`v2.0`](https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v2.0)** | 重构为 4 回合高并发 DAG + L3 按需参考文档；引入代数零越界排版、全局 DP 声学定轴、两级缓存与 24fps ROI 动效管道、内存流 GIF 编码 |
-| **[`v1.0`](https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v1.0)** | 首个完整版本发布，建立暖白 Bento 海报、聚焦 GIF 与 1080p 配音科普短视频基础工作流 |
+| **[`v2.2`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2)** | 品牌全面升级为 **BentoReel（格映）**（slug `bento-reel`）；核心 Python 视频引擎包与 CLI 重命名为 `bentoreel`（`python3 -m bentoreel`）；同步升级双语文档、模板与防回归校验 |
+| **[`v2.1`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.1)** | 将核心视频引擎拆分为 7 模块无环 DAG 包（现 `bentoreel`）并新增统一 CLI 与 `episode_template.py`；GIF 升级 Dual-Cue + 2D XY-Cut 自适应 `3~6+` 卡寻界；新增 `verify_suite.py` 自动化验证套件 |
+| **[`v2.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.0)** | 重构为 4 回合高并发 DAG + L3 按需参考文档；引入代数零越界排版、全局 DP 声学定轴、两级缓存与 24fps ROI 动效管道、内存流 GIF 编码 |
+| **[`v1.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v1.0)** | 首个完整版本发布，建立暖白 Bento 海报、聚焦 GIF 与 1080p 配音科普短视频基础工作流 |
 
 ---
 
@@ -173,7 +174,7 @@ python3 scripts/verify_suite.py
 
 如果这个项目对你的内容创作或 Agent 工作流有帮助，欢迎点一颗 **Star ⭐** 支持持续迭代！
 
-[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/bento-explainer-suite&type=Date)](https://star-history.com/#CaiJichang212/bento-explainer-suite&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/bento-reel&type=Date)](https://star-history.com/#CaiJichang212/bento-reel&Date)
 
 ---
 

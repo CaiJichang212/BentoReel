@@ -1,4 +1,4 @@
-"""CLI entry point for bento_video_kit (`python3 -m bento_video_kit <subcommand>`)."""
+"""CLI entry point for bentoreel (`python3 -m bentoreel <subcommand>`)."""
 
 import argparse
 import json
@@ -64,7 +64,7 @@ def _cmd_catalog(args) -> int:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="bento_video_kit", description="Bento 1080p video toolkit CLI")
+    parser = argparse.ArgumentParser(prog="bentoreel", description="BentoReel 1080p video engine CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_cb = sub.add_parser("check-beats", help="Validate beats JSON and optionally emit TTS script")

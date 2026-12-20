@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic automated verification & architecture lint suite for bento-explainer-suite.
+"""Deterministic automated verification & architecture lint suite for BentoReel (bento-reel).
 
 Prints a single compact JSON summary on stdout and exits 0 iff ALL checks pass.
 """
@@ -81,7 +81,7 @@ def _write_wav_mono(path: Path, sr: int, samples: np.ndarray) -> None:
 
 
 def _extract_internal_imports(tree: ast.AST) -> set[str]:
-    """Extracts internal bento_video_kit submodule names imported anywhere in an AST."""
+    """Extracts internal bentoreel submodule names imported anywhere in an AST."""
     found: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom):
@@ -91,7 +91,7 @@ def _extract_internal_imports(tree: ast.AST) -> set[str]:
                 else:
                     for alias in node.names:
                         found.add(alias.name.split(".")[0])
-            elif node.module and (node.module == "bento_video_kit" or node.module.startswith("bento_video_kit.")):
+            elif node.module and (node.module == "bentoreel" or node.module.startswith("bentoreel.")):
                 parts = node.module.split(".")
                 if len(parts) >= 2:
                     found.add(parts[1])
@@ -100,7 +100,7 @@ def _extract_internal_imports(tree: ast.AST) -> set[str]:
                         found.add(alias.name.split(".")[0])
         elif isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name.startswith("bento_video_kit."):
+                if alias.name.startswith("bentoreel."):
                     found.add(alias.name.split(".")[1])
     return found
 
@@ -154,7 +154,7 @@ def check_architecture_lint(suite_root: Path) -> dict:
     """Check 1 — AST Dependency DAG, Zero-Top-Level-PIL Lint, Legacy Removal, and PIL-Blocked Subprocess."""
     t0 = time.perf_counter()
     scripts_dir = suite_root / "scripts"
-    pkg_dir = scripts_dir / "bento_video_kit"
+    pkg_dir = scripts_dir / "bentoreel"
     errors: list[str] = []
     dag_actual: dict[str, list[str]] = {}
 
@@ -201,6 +201,7 @@ def check_architecture_lint(suite_root: Path) -> dict:
 
     legacy_paths = [
         scripts_dir / "bento_video_kit.py",
+        scripts_dir / "bento_video_kit",
         suite_root / "references" / "video-and-audio-patterns.md",
     ]
     for lp in legacy_paths:
@@ -213,7 +214,7 @@ def check_architecture_lint(suite_root: Path) -> dict:
 
     pil_block_snippet = (
         "import sys; sys.modules['PIL'] = None; "
-        "import bento_video_kit as kit; "
+        "import bentoreel as kit; "
         "assert not hasattr(kit, 'split_unified_wav_chapters'), 'legacy symbol exposed'; "
         "boxes = kit.layout_bento([0, 0, 1920, 1080], '1|2'); "
         "assert len(boxes) == 3, f'expected 3 boxes, got {len(boxes)}'; "
@@ -234,7 +235,7 @@ def check_architecture_lint(suite_root: Path) -> dict:
         )
 
     proc_cli = subprocess.run(
-        [sys.executable, "-m", "bento_video_kit", "--help"],
+        [sys.executable, "-m", "bentoreel", "--help"],
         env=env,
         capture_output=True,
         text=True,
@@ -242,14 +243,14 @@ def check_architecture_lint(suite_root: Path) -> dict:
     )
     if proc_cli.returncode != 0:
         errors.append(
-            f"python3 -m bento_video_kit --help failed (rc={proc_cli.returncode}): "
+            f"python3 -m bentoreel --help failed (rc={proc_cli.returncode}): "
             f"{(proc_cli.stderr or proc_cli.stdout).strip()}"
         )
 
     cli_pil_block_snippet = (
         "import runpy, sys; sys.modules['PIL'] = None; "
-        "sys.argv = ['bento_video_kit', '--help']; "
-        "runpy.run_module('bento_video_kit', run_name='__main__')"
+        "sys.argv = ['bentoreel', '--help']; "
+        "runpy.run_module('bentoreel', run_name='__main__')"
     )
     proc_cli_block = subprocess.run(
         [sys.executable, "-c", cli_pil_block_snippet],
@@ -260,7 +261,7 @@ def check_architecture_lint(suite_root: Path) -> dict:
     )
     if proc_cli_block.returncode != 0:
         errors.append(
-            f"PIL-blocked python3 -m bento_video_kit --help failed (rc={proc_cli_block.returncode}): "
+            f"PIL-blocked python3 -m bentoreel --help failed (rc={proc_cli_block.returncode}): "
             f"{(proc_cli_block.stderr or proc_cli_block.stdout).strip()}"
         )
 
@@ -585,7 +586,7 @@ def check_video_and_audio(scripts_dir: Path, out_dir: Path) -> dict:
     t0 = time.perf_counter()
     if str(scripts_dir) not in sys.path:
         sys.path.insert(0, str(scripts_dir))
-    import bento_video_kit as kit
+    import bentoreel as kit
 
     va_dir = out_dir / "video_and_audio"
     va_dir.mkdir(parents=True, exist_ok=True)
@@ -872,8 +873,8 @@ def check_golden_posters(scripts_dir: Path, golden_dir: Path, out_dir: Path) -> 
 
 def main(argv: list[str] | None = None) -> int:
     t0 = time.perf_counter()
-    parser = argparse.ArgumentParser(description="Automated verification & architecture lint suite for bento-explainer-suite.")
-    parser.add_argument("--out-dir", default="/tmp/bento_verify_suite", help="Output directory for test artifacts")
+    parser = argparse.ArgumentParser(description="Automated verification & architecture lint suite for BentoReel (bento-reel).")
+    parser.add_argument("--out-dir", default="/tmp/bentoreel_verify", help="Output directory for test artifacts")
     parser.add_argument("--golden-dir", default=None, help="Optional directory of real 2K Bento posters (*.jpg/*.png)")
     args = parser.parse_args(argv)
 

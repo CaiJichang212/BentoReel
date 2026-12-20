@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compact 1080p single-episode reference template for bento_video_kit."""
+"""Compact 1080p single-episode reference template for BentoReel (`bentoreel`)."""
 
 import argparse
 import json
@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bento_video_kit as kit  # noqa: E402
-from bento_video_kit.audio import _count_spoken_units, _write_wav_mono  # noqa: E402
+import bentoreel as kit  # noqa: E402
+from bentoreel.audio import _count_spoken_units, _write_wav_mono  # noqa: E402
 
 CANVAS_BOX = [0, 0, kit.DEFAULT_W, kit.DEFAULT_H]
 STAGE_ROIS: dict = {}
@@ -132,7 +132,7 @@ def main(raw_wav: str, work_dir: str, out_mp4: str, allow_tts_warnings: bool = F
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="1080p Bento explainer episode template")
+    ap = argparse.ArgumentParser(description="BentoReel 1080p episode template")
     for flag in ("--wav", "--workdir", "--out"):
         ap.add_argument(flag)
     ap.add_argument("--allow-tts-warnings", action="store_true")

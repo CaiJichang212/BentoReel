@@ -1,10 +1,10 @@
 <div align="center">
-  <h1>Bento Explainer Suite</h1>
+  <h1>BentoReel</h1>
   <p>
-    <strong>An Apple-style Warm-White Bento Grid Multimodal Explainer Suite for AI Agents</strong>
+    <strong>Turn technical docs into Apple-style warm-white Bento posters, spotlight GIFs, and 1080p narrated reels</strong>
   </p>
   <p>
-    <em>Generate 2K adaptive Bento posters, 2D XY-Cut spotlight GIFs, 1080p DP-aligned narrated videos, and dual-ratio Bilibili covers in a 4-turn high-concurrency DAG workflow.</em>
+    <em>An AI Agent skill &amp; Python engine for 2K adaptive Bento posters, 2D XY-Cut spotlight GIFs, 1080p DP-aligned narrated videos, and dual-ratio Bilibili covers in a 4-turn concurrent DAG workflow.</em>
   </p>
 
   <p>
@@ -12,10 +12,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v2.1"><img src="https://img.shields.io/badge/Version-v2.1-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
-    <a href="https://github.com/CaiJichang212/bento-explainer-suite/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/bento-explainer-suite?style=flat-square&logo=github" alt="GitHub Stars" /></a>
-    <a href="https://github.com/CaiJichang212/bento-explainer-suite/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/bento-explainer-suite?style=flat-square&logo=git" alt="GitHub Forks" /></a>
+    <a href="https://github.com/CaiJichang212/bento-reel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/bento-reel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
+    <a href="https://github.com/CaiJichang212/bento-reel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/bento-reel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
     <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/FFmpeg-Zero--Copy_Pipe-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
   </p>
@@ -40,7 +40,7 @@
 
 - **On-Demand Routing + 4-Turn Concurrent DAG**: Supports single-deliverable shortcuts (poster-only, poster+GIF, video-only) or full-suite delivery with parallel generative calls, `MUST` quality invariants, and `IF-1`–`IF-6` conditional gates.
 - **Dual-Cue + 2D XY-Cut Adaptive GIF Spotlight Engine**: Automatically detects `3–6+` symmetric or asymmetric cards (`1+2`, `2×2`, `1|2` row-span, `2+3`, `3×2`) plus optional bottom banners; streams directly through an in-memory FFmpeg `rawvideo` pipe (zero temp PNGs) and appends a `[BOX-AUDIT]` contact-sheet verification tile.
-- **7-Module Acyclic DAG Video Engine (`bento_video_kit`)**:
+- **7-Module Acyclic DAG Video Engine (`bentoreel`)**:
   - **Algebraic Zero-Overflow Layout**: `layout_vstack`, `layout_hstack`, `layout_grid`, `layout_bento`, `draw_pill_flow`, and `assert_inside` compute exact coordinates without magic Y-offsets, paired with mixed CJK/English tokenization and font-aware glyph guards.
   - **Acoustic Alignment & Pre-TTS Gate**: `check-beats` statically blocks untranscribed symbols and banned glyphs; `validate_tts_wav` + symmetric Viterbi DP silence alignment + `1.2s` tail padding eliminate linear duration drift; `splice-wav` patches single lines across silence with `20ms` crossfade.
   - **Two-Tier Caching + Zero-Copy Encoding + 24fps ROI Animation**: Static segments encode via zero-copy frame reuse, while dynamic diagrams attach `roi_animator` / `CairoViewport` with automatic bitrate guardrails (`-crf 20 -maxrate 2M -bufsize 4M`).
@@ -64,7 +64,7 @@ flowchart LR
 <a id="benchmarks"></a>
 ## ⚡ Before vs. After
 
-| Area | Traditional Scripts / Manual Workflow | Bento Explainer Suite v2.1 |
+| Area | Traditional Scripts / Manual Workflow | BentoReel v2.2 |
 | :--- | :--- | :--- |
 | **Poster-to-GIF Box Detection** | Hardcoded 2×2 coordinates break on asymmetric or 5-card layouts | Dual-Cue + 2D XY-Cut adapts to `3–6+` cards (`mean_iou = 1.0` across 5 topologies) |
 | **GIF Frame Encoding** | Writes hundreds of temporary PNGs to disk before FFmpeg | 100% in-memory `rawvideo` single-pass pipe + `[BOX-AUDIT]` final tile |
@@ -83,8 +83,8 @@ flowchart LR
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/CaiJichang212/bento-explainer-suite.git
-cd bento-explainer-suite
+git clone https://github.com/CaiJichang212/bento-reel.git
+cd bento-reel
 ```
 
 ### 3. Run the Verification Suite
@@ -95,7 +95,7 @@ python3 scripts/verify_suite.py
 ### 4. Minimal Usage Examples
 ```bash
 # 1) Statically validate dual-track beats.json and emit clean TTS script
-PYTHONPATH=scripts python3 -m bento_video_kit check-beats beats.json --emit-tts-text tts.txt
+PYTHONPATH=scripts python3 -m bentoreel check-beats beats.json --emit-tts-text tts.txt
 
 # 2) Convert any 3:4 Bento poster into a looping spotlight GIF + BOX-AUDIT sheet
 python3 scripts/animate_bento_poster_gif.py --poster poster.jpg --out poster_focus.gif --workdir work/
@@ -112,7 +112,7 @@ python3 scripts/episode_template.py --self-test
 <details>
 <summary><strong>Expand: CLI subcommands and repository tree</strong></summary>
 
-### `python3 -m bento_video_kit <subcommand>`
+### `python3 -m bentoreel <subcommand>`
 
 | Subcommand | Key Arguments | Purpose (emits single-line JSON summary) |
 | :--- | :--- | :--- |
@@ -124,7 +124,7 @@ python3 scripts/episode_template.py --self-test
 ### Repository Tree
 
 ```text
-bento-explainer-suite/
+bento-reel/
 ├── SKILL.md                               # 4-turn DAG workflow & rule-enforcement matrix
 ├── README.md                              # Simplified Chinese documentation
 ├── README_EN.md                           # English documentation
@@ -136,7 +136,7 @@ bento-explainer-suite/
     ├── animate_bento_poster_gif.py        # Dual-Cue + 2D XY-Cut adaptive spotlight GIF engine
     ├── episode_template.py                # Executable 1080p video template with self-test mode
     ├── verify_suite.py                    # Architecture lint, 5 GIF topologies & video/audio suite
-    └── bento_video_kit/                   # 7-module acyclic DAG video toolkit
+    └── bentoreel/                         # 7-module acyclic DAG video engine package
         ├── __init__.py                    # 1-hop public API signatures & lazy Pillow/Cairo loader
         ├── __main__.py                    # Unified JSON CLI entry point
         ├── theme.py                       # Warm-white palette, dual-OS fonts, glyph & box assertions
@@ -157,9 +157,10 @@ bento-explainer-suite/
 
 | Version | Highlights |
 | :--- | :--- |
-| **[`v2.1`](https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v2.1)** | Modularized `bento_video_kit` into a 7-module acyclic DAG package with unified CLI & `episode_template.py`; upgraded GIF engine to Dual-Cue + 2D XY-Cut adaptive `3–6+` card detection; added `verify_suite.py` |
-| **[`v2.0`](https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v2.0)** | Upgraded to 4-turn concurrent DAG + L3 references; added algebraic layout, global DP beat alignment, two-tier caching, 24fps ROI animation, and in-memory GIF streaming |
-| **[`v1.0`](https://github.com/CaiJichang212/bento-explainer-suite/releases/tag/v1.0)** | Initial release with warm-white Bento poster spec, spotlight GIF script, and 1080p video kit |
+| **[`v2.2`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.2)** | Rebranded to **BentoReel (`bento-reel`)**; renamed the core Python video engine package & CLI from `bento_video_kit` to `bentoreel` (`python3 -m bentoreel`); updated bilingual docs, templates, and architecture lint guards |
+| **[`v2.1`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.1)** | Modularized the video engine into a 7-module acyclic DAG package (now `bentoreel`) with unified CLI & `episode_template.py`; upgraded GIF engine to Dual-Cue + 2D XY-Cut adaptive `3–6+` card detection; added `verify_suite.py` |
+| **[`v2.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v2.0)** | Upgraded to 4-turn concurrent DAG + L3 references; added algebraic layout, global DP beat alignment, two-tier caching, 24fps ROI animation, and in-memory GIF streaming |
+| **[`v1.0`](https://github.com/CaiJichang212/bento-reel/releases/tag/v1.0)** | Initial release with warm-white Bento poster spec, spotlight GIF script, and 1080p video kit |
 
 ---
 
@@ -173,7 +174,7 @@ python3 scripts/verify_suite.py
 
 If this project helps your creative or AI Agent workflow, please consider giving it a **Star ⭐**!
 
-[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/bento-explainer-suite&type=Date)](https://star-history.com/#CaiJichang212/bento-explainer-suite&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=CaiJichang212/bento-reel&type=Date)](https://star-history.com/#CaiJichang212/bento-reel&Date)
 
 ---
 
