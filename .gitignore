@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env / Secrets
+.env
+.env.*
+
+# Logs / Temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Generated archives & heavy media outputs
+*.zip
+*.mp4
+*.wav
+output/
+dist/
+build/
