@@ -1,5 +1,11 @@
 <div align="center">
-  <h1>BentoReel</h1>
+  <h1>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/bentoreel-horizontal-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/brand/bentoreel-horizontal-color.svg" />
+      <img alt="BentoReel" src="./assets/brand/bentoreel-horizontal-color.svg" width="320" />
+    </picture>
+  </h1>
   <p>
     <strong>Turn technical docs into Apple-style warm-white Bento posters, spotlight GIFs, and 1080p narrated reels</strong>
   </p>
@@ -12,7 +18,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2.1"><img src="https://img.shields.io/badge/Version-v2.2.1-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
     <a href="https://github.com/CaiJichang212/BentoReel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/BentoReel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
     <a href="https://github.com/CaiJichang212/BentoReel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/BentoReel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
@@ -157,6 +163,7 @@ BentoReel/
 
 | Version | Highlights |
 | :--- | :--- |
+| **[`v2.2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2.1)** | Added official **BentoReel** brand identity kit (`assets/brand/`): Bento-B Play vector symbol, zero-dependency custom-outlined wordmark, Bento Ink `#1C2331` + Reel Vermilion `#E05A3A` palette, full SVG/PNG/Favicon/App Icon exports, interactive presentation board, and brand guidelines; embedded dark/light adaptive logo headers in bilingual READMEs |
 | **[`v2.2`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2)** | Rebranded to **BentoReel**; renamed the core Python video engine package & CLI from `bento_video_kit` to `bentoreel` (`python3 -m bentoreel`); updated bilingual docs, templates, and architecture lint guards |
 | **[`v2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.1)** | Modularized the video engine into a 7-module acyclic DAG package (now `bentoreel`) with unified CLI & `episode_template.py`; upgraded GIF engine to Dual-Cue + 2D XY-Cut adaptive `3–6+` card detection; added `verify_suite.py` |
 | **[`v2.0`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.0)** | Upgraded to 4-turn concurrent DAG + L3 references; added algebraic layout, global DP beat alignment, two-tier caching, 24fps ROI animation, and in-memory GIF streaming |

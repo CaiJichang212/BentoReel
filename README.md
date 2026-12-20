@@ -1,7 +1,13 @@
 <div align="center">
-  <h1>BentoReel（格映）</h1>
+  <h1>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/bentoreel-horizontal-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/brand/bentoreel-horizontal-color.svg" />
+      <img alt="BentoReel（格映）" src="./assets/brand/bentoreel-horizontal-color.svg" width="320" />
+    </picture>
+  </h1>
   <p>
-    <strong>把硬核文档，一键变成 Apple 级暖白 Bento 科普海报、聚焦 GIF、1080p 配音短片与 B 站双封面发布包</strong>
+    <strong>格映 · 把硬核文档，一键变成 Apple 级暖白 Bento 科普海报、聚焦 GIF、1080p 配音短片与 B 站双封面发布包</strong>
   </p>
   <p>
     <em>Turn technical notes and official docs into Apple-style warm-white Bento posters, 2D XY-Cut spotlight GIFs, 1080p DP-aligned narrated reels, and dual-ratio Bilibili covers.</em>
@@ -12,7 +18,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2"><img src="https://img.shields.io/badge/Version-v2.2-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2.1"><img src="https://img.shields.io/badge/Version-v2.2.1-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
     <a href="https://github.com/CaiJichang212/BentoReel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/BentoReel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
     <a href="https://github.com/CaiJichang212/BentoReel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/BentoReel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
@@ -157,6 +163,7 @@ BentoReel/
 
 | 版本 | 核心里程碑 |
 | :--- | :--- |
+| **[`v2.2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2.1)** | 发布 **BentoReel（格映）** 官方品牌视觉套件（`assets/brand/`）：全新 Bento-B Play 矢量标志、零字体依赖定制轮廓文字标、深墨蓝灰 `#1C2331` + 朱红 `#E05A3A` 配色、全套 SVG/PNG/Favicon/App Icon、交互式提案板与一页式品牌规范；双语 README 顶部接入明暗自适应 Logo |
 | **[`v2.2`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2)** | 品牌全面升级为 **BentoReel（格映）**；核心 Python 视频引擎包与 CLI 重命名为 `bentoreel`（`python3 -m bentoreel`）；同步升级双语文档、模板与防回归校验 |
 | **[`v2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.1)** | 将核心视频引擎拆分为 7 模块无环 DAG 包（现 `bentoreel`）并新增统一 CLI 与 `episode_template.py`；GIF 升级 Dual-Cue + 2D XY-Cut 自适应 `3~6+` 卡寻界；新增 `verify_suite.py` 自动化验证套件 |
 | **[`v2.0`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.0)** | 重构为 4 回合高并发 DAG + L3 按需参考文档；引入代数零越界排版、全局 DP 声学定轴、两级缓存与 24fps ROI 动效管道、内存流 GIF 编码 |

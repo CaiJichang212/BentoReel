@@ -1,0 +1,44 @@
+{
+  "brand": "BentoReel",
+  "tagline": "Turn technical docs into Apple-style Bento posters, XY-Cut GIFs & 1080p reels",
+  "brief": "An open-source developer & creator engine (格映) that transforms technical notes into warm-white Bento posters, 2D XY-Cut spotlight GIFs, and 1080p DP-aligned narrated explainer videos.",
+  "adjectives": [
+    "precise",
+    "warm",
+    "modular",
+    "kinetic"
+  ],
+  "criteria": "Distinct from generic blue developer tools and boxed play-button clichés; unmistakable at 16 px; works in one colour and reversed on dark IDE/terminal surfaces.",
+  "industry": "software",
+  "nav": [
+    "Features",
+    "Architecture",
+    "Quick Start"
+  ],
+  "brand_color": "#E05A3A",
+  "greyscale": false,
+  "designer": "BentoReel Brand Kit",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Bento-B Play (Final)",
+      "symbol": "bentoreel-symbol-color.svg",
+      "symbol_on_tile": "bentoreel-symbol-color.svg",
+      "tile_color": "#F7F6F2",
+      "lockup": "bentoreel-horizontal-color.svg",
+      "lockup_on_dark": "bentoreel-horizontal-dark.svg",
+      "idea": "Three asymmetric 1|2 Bento tiles form an architectural B, with an equilateral play cutout in the vermilion bottom-right card.",
+      "rationale": [
+        "Unites the letter B, BentoReel's signature 1|2 Row-Span card grid, and a negative-space Play cue in a single 34-anchor mark",
+        "Ink (#1C2331) + Reel Vermilion (#E05A3A) on Warm Cream (#F7F6F2) departs from generic blue dev tools while echoing BentoReel's native poster palette",
+        "Zero-dependency custom geometric outlined wordmark (no live <text>); includes a dedicated small-size favicon cut with wider 20px gutters"
+      ]
+    }
+  ],
+  "recommendation": "Approved final direction — ready for GitHub README, CLI docs, PyPI/Agent Skill icon, web favicons, and 1080p video watermarks.",
+  "next_steps": [
+    "Drop bentoreel-horizontal-color.svg (or dark variant via <picture>) into README.md",
+    "Use symbol/favicon.ico + symbol/head-snippet.html for documentation sites",
+    "Run standard trademark / reverse-image check before commercial registration"
+  ]
+}
