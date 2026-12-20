@@ -39,3 +39,7 @@ temp/
 output/
 dist/
 build/
+
+# Agent local config
+.agent/
+.agents/
