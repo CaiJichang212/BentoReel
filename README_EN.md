@@ -1,11 +1,7 @@
 <div align="center">
-  <h1>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/bentoreel-horizontal-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/brand/bentoreel-horizontal-color.svg" />
-      <img alt="BentoReel" src="./assets/brand/bentoreel-horizontal-color.svg" width="320" />
-    </picture>
-  </h1>
+  <p>
+    <img alt="BentoReel" src="./assets/brand/bentoreel-horizontal-adaptive.svg" width="320" />
+  </p>
   <p>
     <strong>Turn technical docs into Apple-style warm-white Bento posters, spotlight GIFs, and 1080p narrated reels</strong>
   </p>

@@ -1,11 +1,7 @@
 <div align="center">
-  <h1>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/bentoreel-horizontal-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/brand/bentoreel-horizontal-color.svg" />
-      <img alt="BentoReel（格映）" src="./assets/brand/bentoreel-horizontal-color.svg" width="320" />
-    </picture>
-  </h1>
+  <p>
+    <img alt="BentoReel（格映）" src="./assets/brand/bentoreel-horizontal-adaptive.svg" width="320" />
+  </p>
   <p>
     <strong>格映 · 把硬核文档，一键变成 Apple 级暖白 Bento 科普海报、聚焦 GIF、1080p 配音短片与 B 站双封面发布包</strong>
   </p>

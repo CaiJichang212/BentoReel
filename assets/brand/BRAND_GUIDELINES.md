@@ -67,15 +67,13 @@
 
 ---
 
-## 7. 快速接入示例（GitHub README 明暗自适应）
+## 7. 快速接入示例（GitHub 与本地预览明暗自适应）
+
+> 推荐使用单文件自适应 SVG（`bentoreel-horizontal-adaptive.svg`，内置 `@media (prefers-color-scheme: dark)`），避免部分本地 Markdown 预览器不重写 `<picture><source srcset>` 相对路径导致无法渲染的问题：
 
 ```html
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/bentoreel-horizontal-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/brand/bentoreel-horizontal-color.svg" />
-    <img alt="BentoReel" src="./assets/brand/bentoreel-horizontal-color.svg" width="320" />
-  </picture>
+  <img alt="BentoReel" src="./assets/brand/bentoreel-horizontal-adaptive.svg" width="320" />
 </p>
 ```
 
