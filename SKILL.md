@@ -4,26 +4,24 @@ description: 生成暖白 Apple-style Bento Grid（#F7F6F2）科普全套或单�
 ---
 # BentoReel（格映）
 
-按需单件直出或 4 回合闭环交付暖白 Apple-style Bento Grid（`#F7F6F2`）科普资产：`3:4` 2K 自适应海报、`576x768` 逐卡聚焦 GIF、`1920x1080` 24fps 极客配音短视频、`16:9` + `4:3` 双尺寸 2K 封面与空降时间戳发布文案。
-
 ## 1. 按需裁剪路由与 4 回合高并发 DAG
 
 - **按交付物裁剪（严禁跑无关全量步骤）**：`仅海报` = Turn 1 提炼模块 → Turn 2 生图与视觉核验（免拆口播稿与音视频）；`仅海报+GIF` = 追加 `animate_bento_poster_gif.py` 与末格 `[BOX-AUDIT]`；`仅视频` = 免跑海报/GIF/双封面。**用户已提供完整一手源且无外部时效依赖时，免跑联网搜索。**
-- **Turn 1 — 考据 + 结构提炼 + 双轨讲稿 [+ 按需一手素材]**：需考据时锚定当前日期并发搜索官方一手信源并全文读取命中链接（先搜后读，禁臆造 URL）；按源素材天然逻辑提炼 **`3~6` 核心模块 + `0~1` 可选底部全局提醒**（短视频章节数随素材自然伸缩，严禁硬凑 4 点）。涉及视频时拆出**口播顺口稿**（符号全转中文读法，一行一节拍 + `<short pause>`）与**屏显精确符号稿**，先跑 `PYTHONPATH=<SKILL_DIR>/scripts python3 -m bentoreel check-beats <beats.json>` 静态拦截未转写符号与违禁字形后再调用 TTS；命中 `[IF-1]` 同轮采图。
+- **Turn 1 — 考据 + 结构提炼 + 双轨讲稿 [+ 按需一手素材]**：需考据时锚定当前日期并发搜索官方一手信源并全文读取命中链接（先搜后读，禁臆造 URL）；按源素材天然逻辑提炼 **`3~6` 核心模块 + `0~1` 可选底部全局提醒**（章节数随素材自然伸缩，严禁硬凑 4 点）。涉及视频时拆出**口播顺口稿**（符号全转中文读法，一行一节拍 + `<short pause>`）与**屏显精确符号稿**，先跑 `PYTHONPATH=<SKILL_DIR>/scripts python3 -m bentoreel check-beats <beats.json>` 静态拦截未转写符号与违禁字形后再调用 TTS；命中 `[IF-1]` 同轮采图。
 - **Turn 2 — 生成式重资产单轮并发**：同轮并行调用本次交付所需的生图（`3:4` 海报、`16:9`/`4:3` 双封面，见 `references/prompts-and-packaging.md`）与单次整篇 `zh-CN` 极客口播 WAV。
 - **Turn 3 — 视听核验 + GIF + 1080p 视频构建**：并发 `view_file` 审阅生成图与**全片试听 WAV**；无错字/幻觉后串联执行：
-  - `python3 scripts/animate_bento_poster_gif.py --poster <海报> --out <输出.gif> --workdir <目录>`（全内存流合成 + 末格 `[BOX-AUDIT]`）；
-  - 基于 `scripts/episode_template.py` 调用 `kit.build_video()` 一键完成 WAV 严格门禁、对称 Viterbi DP 定轴、两级缓存、真零拷贝压制与抽帧拼图（全量 API 单行签名见 `scripts/bentoreel/__init__.py`）。
+  - `python3 scripts/animate_bento_poster_gif.py --poster <海报> --out <输出.gif> --workdir <目录>`；
+  - 基于 `scripts/episode_template.py` 调用 `kit.build_video()` 一键完成质检、定轴、烘焙、压制与抽帧拼图（全量 API 单行签名见 `scripts/bentoreel/__init__.py`）。
 - **Turn 4 — 拼图终检 + 归档 + 时间戳文案交付**：`view_file` 核验 `gif_keyframes_contact_sheet.png`（确认**末格 `[BOX-AUDIT]`** 框线贴合所有检测卡与可选底栏）与 `video_chapters_contact_sheet.png`；读取 `timeline_meta.json` 的 `bilibili_timestamps` 生成发布文案（见 `references/prompts-and-packaging.md`），执行展示与 `[IF-5]` 归档。
 
 ## 2. `MUST` 核心质量与审美铁律（违背即失败）
 
 1. **事实与术语零偏差**：参数、价格、日期与版本状态 100% 锚定一手信源，区分“官方定论”与“行业分析”；`Agent` 统一译为**“智能体”**；同段或同表含多个美元金额转义 `\$`（如 `\$1.50 / \$7.50`）。
-2. **单次整篇配音与真实静音定轴**：5 分钟内讲稿**单次 TTS 调用**输出同一 WAV（锁死单一 `voice` 与 `GEEK_TTS_STYLE`，语速 `240~255` 字/分，时长随内容密度弹性伸缩）；句首 4+ 音节英文专名加熟词锚点或连字符防吞音；必须**全片试听 WAV** + 对称 Viterbi DP 静音定轴（严禁按字数占比线性硬切）+ 尾部 `1.2s` 静音防截断。
-3. **1080p 全量卡片常驻与代数零越界排版**：暖白底 `#F7F6F2`；同章并列卡片第 0 帧起渲染 100% 真实图文（禁空白灰框占位）：当前项 `draw_card(..., active=True, highlight=True)`，未选中项绘完后叠 `apply_inactive_veil()`；坐标统一由 `layout_vstack` / `layout_hstack` / `layout_grid` / `layout_bento`、`draw_header`、`draw_pill_flow(..., bottom_y=...)`、`draw_metric_bar_row`、`draw_wrapped` 代数求解（禁手算魔术 Y 偏移或传裸 Emoji）。
-4. **3:4 2K 自适应海报与动态聚焦 GIF**：按源素材天然拓扑排布 **`3~6` 核心模块 + `0~1` 可选底部提醒条**（拓扑与色板见 `references/prompts-and-packaging.md`），零错字乱码；动态聚焦 GIF 经末格 `[BOX-AUDIT]` 确认所有检测卡与可选底栏零跨区吞字。
-5. **B 站 16:9 + 4:3 双尺寸 2K 封面红线**：原生深色高对比底、3 元素极简构图、双行标题 `1.5x~1.6x` 字阶反差与核心词点亮、承载文字/UI 的组件一律 **`0°` 水平正视**、右下角（底 `22%` × 右 `28%`）纯净暗色净空避让时长角标（详细提示词见 `references/prompts-and-packaging.md`）；提醒首次投稿一次性上传双封面防二次人工复审。
-6. **运行时实证门禁（Evidence Gate）**：交付前必须拿到**脚本退出码 `0` + 单行 JSON 摘要 + 拼图 `view_file` 视觉实证 + WAV 听觉实证**；严禁向上下文打印逐帧日志。
+2. **单次整篇配音与真实静音定轴**：5 分钟内讲稿**单次 TTS 调用**输出同一 WAV（锁死单一 `voice` 与 `GEEK_TTS_STYLE`，语速 `240~255` 字/分，时长随内容密度弹性伸缩）；句首 4+ 音节英文专名加熟词锚点或连字符防吞音；必须**全片试听 WAV** 并走 `build_video()` 真实静音定轴（严禁按字数占比线性硬切）。
+3. **1080p 全量卡片常驻与代数零越界排版**：暖白底 `#F7F6F2`；同章并列卡片第 0 帧起渲染 100% 真实图文（禁空白灰框占位）：当前项 `draw_card(..., active=True, highlight=True)`，未选中项绘完后叠 `apply_inactive_veil()`；坐标统一由 `layout_*` / `draw_*` 代数 API 求解（禁手算魔术 Y 偏移或传裸 Emoji）。
+4. **3:4 2K 自适应海报与动态聚焦 GIF**：按源素材天然拓扑排布 **`3~6` 核心模块 + `0~1` 可选底部提醒条**（拓扑与色板见 `references/prompts-and-packaging.md`），零错字乱码；动态聚焦 GIF 经末格 `[BOX-AUDIT]` 确认零跨区吞字。
+5. **B 站 16:9 + 4:3 双尺寸 2K 封面红线**：原生深色高对比底、3 元素极简构图、双行标题 `1.5x~1.6x` 字阶反差与核心词点亮、承载文字/UI 的组件一律 **`0°` 水平正视**、右下角（底 `22%` × 右 `28%`）纯净暗色净空避让时长角标（提示词见 `references/prompts-and-packaging.md`）；提醒首次投稿一次性上传双封面防二次人工复审。
+6. **运行时实证与上下文卫生门禁**：交付前必须拿到**脚本退出码 `0` + 单行 JSON 摘要 + 拼图 `view_file` 视觉实证 + WAV 听觉实证**；严禁向上下文打印逐帧日志；**仅遵循本会话实际读取的 `references/` 文件，禁凭记忆脑补未打开的参考条款**。
 
 ## 3. `IF-APPLICABLE` 条件触发门禁（未命中严禁空跑）
 
@@ -38,7 +36,7 @@ description: 生成暖白 Apple-style Bento Grid（#F7F6F2）科普全套或单�
 
 | 历史高频故障类 | 承载层 | 确定性强制工具 / API（`scripts/`） |
 | :--- | :--- | :--- |
-| 简体异体字 / 裸 Emoji `☒` 豆腐块 | P1 代码拦截 | `get_sc_font()`（双 OS 探测）+ 字体感知 `assert_safe_glyphs()` + `draw_vector_arrow/check_badge/cross_badge` |
+| 中英等宽缺字 / 裸 Emoji `□` 豆腐块 | P0/P1 拦截 | `get_sc_font()`（`NotoMonoCJK` 首选）+ `font_supports_text()` 自动回退 + `.notdef` 掩码 `assert_safe_glyphs()` + 矢量徽标 |
 | 口播未转写符号 / 违禁字形 | P1 静态门禁 | `python3 -m bentoreel check-beats`（TTS 前置静态拦截） |
 | 子框/双行胶囊越界 / 非对称网格 | P0/P1 代数布局 | `layout_vstack()` / `layout_hstack()` / `layout_grid()` / `layout_bento()` + `draw_pill_flow(bottom_y=...)` + `assert_inside()` |
 | 顶栏碰撞 / 英文跨行切碎 / 指标重叠 | P1/P2 组件 | `draw_header()` + `tokenize_mixed_cjk()` (`draw_wrapped`) + `draw_metric_bar_row()` |

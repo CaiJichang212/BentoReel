@@ -5,7 +5,7 @@ import re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from .theme import PALETTE, assert_safe_glyphs, assert_inside, normalize_accent
+from .theme import PALETTE, assert_safe_glyphs, assert_inside, font_supports_text, normalize_accent
 
 _CJK_TRAIL_PUNCT = set("，。！？；：、）》”】』〉,.;:!?)%]")
 _CJK_LEAD_PUNCT = set("（《“【『〈([")
@@ -355,7 +355,8 @@ def draw_metric_bar_row(draw: ImageDraw.ImageDraw, parent_box: list, y: int,
     """Draws a key-value metric header (right-anchoring `value_txt` so it never collides with `label_txt`)
     plus a rounded progress bar below it. Returns `(next_y, bar_box)` for optional 24fps ROI bar animation."""
     l_font = fonts.get("smb", fonts["sm"])
-    v_font = fonts.get("mono", fonts["smb"])
+    cand_mono = fonts.get("mono")
+    v_font = cand_mono if font_supports_text(cand_mono, value_txt) else fonts.get("smb", l_font)
     assert_safe_glyphs(label_txt, label="metric_label", font=l_font)
     assert_safe_glyphs(value_txt, label="metric_value", font=v_font)
     px0, _, px1, _ = parent_box

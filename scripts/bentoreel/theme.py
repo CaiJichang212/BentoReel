@@ -1,6 +1,7 @@
 """Theme constants, color normalization, cross-platform CJK font resolution, and glyph/bounds guards."""
 
 import os
+import sys
 
 DEFAULT_W, DEFAULT_H = 1920, 1080
 
@@ -59,6 +60,7 @@ _FONT_CANDIDATES = {
     "mono": (
         ("BENTO_FONT_MONO", "BENTO_FONT_MONO_INDEX"),
         (
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 7),
             ("/usr/share/fonts/truetype/liberation2/LiberationMono-Bold.ttf", 0),
             ("/System/Library/Fonts/Menlo.ttc", 1),
             ("/System/Library/Fonts/Supplemental/Courier New Bold.ttf", 0),
@@ -170,31 +172,119 @@ def load_1080p_fonts() -> dict:
     }
 
 
+_NON_RENDER_CONTROLS = frozenset(("\n", "\r", "\t"))
+_DEFAULT_BOLD_CHECK_FONT = None
+
+
+def _get_notdef_sig(font):
+    """Returns cached (size, bytes) mask signature for noncharacter U+FFFF (.notdef), or None if unavailable/blank."""
+    if font is None or not hasattr(font, "getmask"):
+        return None
+    cached = getattr(font, "_bento_notdef_sig", False)
+    if cached is not False:
+        return cached
+    mask = font.getmask("\uffff")
+    raw = bytes(mask)
+    sig = (mask.size, raw) if any(raw) else None
+    try:
+        setattr(font, "_bento_notdef_sig", sig)
+    except AttributeError:
+        pass
+    return sig
+
+
+def _font_has_glyph(font, ch: str) -> bool:
+    """Checks (with per-font O(1) cache) that `ch` does not fall back to `font`'s U+FFFF .notdef box."""
+    if ch == " " or ch in _NON_RENDER_CONTROLS:
+        return True
+    if font is None or not hasattr(font, "getmask"):
+        return True
+    cache = getattr(font, "_bento_glyph_ok", None)
+    if cache is None:
+        cache = {}
+        try:
+            setattr(font, "_bento_glyph_ok", cache)
+        except AttributeError:
+            pass
+    elif ch in cache:
+        return cache[ch]
+    notdef_sig = _get_notdef_sig(font)
+    if notdef_sig is None:
+        ok = True
+    else:
+        mask = font.getmask(ch)
+        ok = (mask.size, bytes(mask)) != notdef_sig
+    cache[ch] = ok
+    return ok
+
+
+def _is_unsafe_codepoint(ch: str) -> bool:
+    if ch in _BANNED_GLYPHS:
+        return True
+    cp = ord(ch)
+    return (
+        0x1F000 <= cp <= 0x1FAFF
+        or cp in (0xFE0F, 0x200D)
+        or (0x2600 <= cp <= 0x27BF and ch not in _SAFE_SYMBOLS)
+    )
+
+
+def font_supports_text(font, txt: str) -> bool:
+    """Returns True iff `font` is non-None and covers every printable glyph in `txt` without .notdef or banned emoji fallback."""
+    if font is None:
+        return False
+    if not txt:
+        return True
+    for ch in dict.fromkeys(txt):
+        if _is_unsafe_codepoint(ch) or not _font_has_glyph(font, ch):
+            return False
+    return True
+
+
 def assert_safe_glyphs(txt: str, label: str = "text", font=None):
-    """Deterministic anti-tofu lint: blocks color emojis and missing/unstable glyphs at build time."""
+    """Deterministic anti-tofu lint: blocks color emojis and missing/.notdef glyphs at build time."""
+    global _DEFAULT_BOLD_CHECK_FONT
     if not txt:
         return
     raw_path = getattr(font, "path", "") if font is not None else _resolve_font_spec("bold")[0]
-    font_path = os.fsdecode(raw_path) if raw_path else ""
+    font_path = os.fsdecode(raw_path) if isinstance(raw_path, (str, bytes, os.PathLike)) and raw_path else ""
     is_hiragino = "Hiragino Sans GB" in font_path
     is_stheiti = "STHeiti" in font_path
 
-    for ch in txt:
+    eff_font = font
+    if eff_font is None and sys.modules.get("PIL.ImageFont") is not None and _resolve_font_spec("bold")[0]:
+        if _DEFAULT_BOLD_CHECK_FONT is None:
+            _DEFAULT_BOLD_CHECK_FONT = get_sc_font(24, bold=True)
+        eff_font = _DEFAULT_BOLD_CHECK_FONT
+
+    font_desc = ""
+    if font_path:
+        font_desc = os.path.basename(font_path)
+    elif eff_font is not None and hasattr(eff_font, "getname"):
+        try:
+            font_desc = " ".join(x for x in eff_font.getname() if x)
+        except Exception:
+            font_desc = type(eff_font).__name__
+    elif eff_font is not None:
+        font_desc = type(eff_font).__name__
+
+    for ch in dict.fromkeys(txt):
         cp = ord(ch)
-        is_emoji_block = (
-            0x1F000 <= cp <= 0x1FAFF
-            or cp in (0xFE0F, 0x200D)
-            or (0x2600 <= cp <= 0x27BF and ch not in _SAFE_SYMBOLS)
-        )
-        if ch in _BANNED_GLYPHS or is_emoji_block:
+        if _is_unsafe_codepoint(ch):
             raise ValueError(
                 f"Unsafe glyph {ch!r} (U+{cp:04X}) in {label}: causes tofu or baseline drift in CJK fonts. "
                 f"Replace with draw_vector_arrow(), draw_check_badge(), draw_cross_badge(), or safe symbols."
             )
-        if (is_hiragino and ch in ("✓", "▶")) or (is_stheiti and ch == "✓"):
+        if eff_font is None and ((is_hiragino and ch in ("✓", "▶")) or (is_stheiti and ch == "✓")):
             raise ValueError(
                 f"Missing platform glyph {ch!r} (U+{cp:04X}) in {label} for font '{font_path}': "
                 f"use draw_check_badge() or draw_vector_arrow() instead."
+            )
+        if eff_font is not None and not _font_has_glyph(eff_font, ch):
+            raise ValueError(
+                f"Missing glyph {ch!r} (U+{cp:04X}) in {label} for font '{font_desc}' (renders as .notdef tofu box). "
+                f"Use a CJK-capable font (e.g. fonts['smb']/fonts['xsb'] or font_supports_text() fallback), "
+                f"or replace symbols with draw_vector_arrow()/draw_check_badge()/draw_cross_badge()."
             )
 
 

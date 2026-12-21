@@ -3,7 +3,6 @@
 
 import argparse
 import json
-import shutil
 import sys
 from pathlib import Path
 import numpy as np
@@ -37,7 +36,7 @@ CH1_COLS = [
     ("传统串行管线", "red", False, "手算像素坐标并逐帧全量重绘，微调一处就要重跑整片。",
      [("单集渲染速度", "1.0x", 0.30), ("首轮交付通过率", "58%", 0.58)], ["全量重绘", "易越界"]),
     ("模块化 Bento 流水线", "green", True, "代数网格防越界 + 两级缓存零拷贝 + 局部 ROI 动效。",
-     [("单集渲染速度", "3.4x", 0.92), ("首轮交付通过率", "96%", 0.96)], ["零拷贝流", "代数排版", "ROI 动效"]),
+     [("单集渲染速度", "3.4x 零拷贝", 0.92), ("首轮交付通过率", "原生 96%", 0.96)], ["零拷贝流", "代数排版", "ROI 动效"]),
 ]
 
 
@@ -123,10 +122,6 @@ def main(raw_wav: str, work_dir: str, out_mp4: str, allow_tts_warnings: bool = F
     STAGE_ROIS.clear()
     res = kit.build_video(beats=BEATS, render_stage_fn=render_stage, wav_path=raw_wav, work_dir=work_dir,
                           out_mp4=out_mp4, roi_animator=roi_animator, anim_max_dt=1.15, allow_tts_warnings=allow_tts_warnings)
-    cs_src, cs_dst = Path(res["contact_sheet_path"]), Path(work_dir) / "video_chapters_contact_sheet.png"
-    if cs_src.exists() and cs_src.resolve() != cs_dst.resolve():
-        shutil.copy2(cs_src, cs_dst)
-        res["contact_sheet_path"] = str(cs_dst.resolve())
     print(json.dumps(res, ensure_ascii=False))
     return res
 

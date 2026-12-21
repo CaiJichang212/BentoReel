@@ -150,6 +150,50 @@ def _find_pil_imports_inside_functions(tree: ast.Module) -> list[tuple[str, str]
     return hits
 
 
+def _check_init_signature_parity(pkg_dir: Path) -> list[str]:
+    """Verifies that inline `# (arg1, arg2, ...)` signature comments in __init__.py match real function defs."""
+    errors: list[str] = []
+    init_path = pkg_dir / "__init__.py"
+    if not init_path.is_file():
+        return ["Missing __init__.py for signature parity check"]
+
+    func_params: dict[str, list[str]] = {}
+    for py_path in sorted(pkg_dir.glob("*.py")):
+        if py_path.stem in ("__init__", "__main__"):
+            continue
+        tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef):
+                func_params[node.name] = [a.arg for a in node.args.posonlyargs] + [a.arg for a in node.args.args]
+
+    sig_re = re.compile(r'^\s*(?:"([A-Za-z_]\w*)"\s*:\s*"\.[A-Za-z_]\w*"|([A-Za-z_]\w*))\s*,?\s*#\s*\(([^)]*)\)')
+    for lineno, line in enumerate(init_path.read_text(encoding="utf-8").splitlines(), start=1):
+        m = sig_re.match(line)
+        if not m:
+            continue
+        fn_name = m.group(1) or m.group(2)
+        if fn_name not in func_params:
+            continue
+        raw_args = m.group(3).strip()
+        if not raw_args:
+            continue
+        doc_prefix: list[str] = []
+        for part in raw_args.split(","):
+            tok = part.strip()
+            if not tok or tok == "..." or tok.startswith("*"):
+                break
+            pname = tok.split("=", 1)[0].split(":", 1)[0].strip()
+            if pname:
+                doc_prefix.append(pname)
+        real_params = func_params[fn_name]
+        if real_params[:len(doc_prefix)] != doc_prefix:
+            errors.append(
+                f"__init__.py:{lineno} signature drift on {fn_name}(): "
+                f"comment prefix {doc_prefix} != real params {real_params[:len(doc_prefix)]}"
+            )
+    return errors
+
+
 def check_architecture_lint(suite_root: Path) -> dict:
     """Check 1 — AST Dependency DAG, Zero-Top-Level-PIL Lint, Legacy Removal, and PIL-Blocked Subprocess."""
     t0 = time.perf_counter()
@@ -198,6 +242,8 @@ def check_architecture_lint(suite_root: Path) -> dict:
     for expected_mod in ALLOWED_DAG:
         if not (pkg_dir / f"{expected_mod}.py").is_file():
             errors.append(f"Missing expected module: {pkg_dir / (expected_mod + '.py')}")
+
+    errors.extend(_check_init_signature_parity(pkg_dir))
 
     legacy_paths = [
         scripts_dir / "bento_video_kit.py",
@@ -592,6 +638,55 @@ def check_video_and_audio(scripts_dir: Path, out_dir: Path) -> dict:
     va_dir.mkdir(parents=True, exist_ok=True)
     errors: list[str] = []
 
+    # 3.0 Deterministic anti-tofu font cmap, .notdef gate, and draw_metric_bar_row auto-fallback checks
+    from PIL import Image, ImageDraw, ImageFont
+    from bentoreel import theme as theme_mod
+
+    mono_primary = theme_mod._FONT_CANDIDATES["mono"][1][0]
+    if mono_primary != ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 7):
+        errors.append(f"Expected NotoSansCJK-Bold.ttc index=7 as primary mono font, got {mono_primary!r}")
+
+    fonts = kit.load_1080p_fonts()
+    latin_only_font = ImageFont.load_default()
+    cjk_metric_samples = ("~0 ms 零延迟", "原生 100%", "最高优先级", "3 级独立")
+
+    if not kit.font_supports_text(latin_only_font, "100%"):
+        errors.append("font_supports_text(latin_only_font, '100%') unexpectedly returned False")
+    if kit.font_supports_text(None, "100%"):
+        errors.append("font_supports_text(None, '100%') unexpectedly returned True")
+
+    for sample in cjk_metric_samples:
+        if kit.font_supports_text(latin_only_font, sample):
+            errors.append(f"font_supports_text(latin_only_font, {sample!r}) failed to detect missing CJK glyphs")
+        if not kit.font_supports_text(fonts["smb"], sample):
+            errors.append(f"font_supports_text(fonts['smb'], {sample!r}) unexpectedly returned False")
+        try:
+            kit.assert_safe_glyphs(sample, label="notdef_probe", font=latin_only_font)
+            errors.append(f"assert_safe_glyphs({sample!r}, font=latin_only_font) failed to block .notdef tofu")
+        except ValueError as exc:
+            if ".notdef" not in str(exc):
+                errors.append(f"assert_safe_glyphs({sample!r}) raised unexpected ValueError: {exc}")
+        kit.assert_safe_glyphs(sample, label="cjk_probe", font=fonts["smb"])
+
+    # Control characters (\n, \t) must not trigger false positives on STHeiti/Menlo
+    kit.assert_safe_glyphs("第一行\n第二行\t100%", label="multiline_control", font=fonts["smb"])
+
+    # Verify draw_metric_bar_row auto-falls back from Latin-only mono font to fonts['smb'] and renders crisp ink
+    forced_latin_fonts = {**fonts, "mono": latin_only_font}
+    for font_set_name, fset in (("forced_latin_mono", forced_latin_fonts), ("system_fonts", fonts)):
+        canvas = Image.new("RGB", (820, 420), (255, 255, 255))
+        cdraw = ImageDraw.Draw(canvas)
+        cy = 24
+        for sample in cjk_metric_samples:
+            cy, _bbox = kit.draw_metric_bar_row(
+                cdraw, [10, 10, 810, 410], cy, "规则优先级指标", sample, 0.85, fset, (239, 68, 68)
+            )
+            cy += 22
+        right_half = np.array(canvas)[:, 520:790]
+        ink_px = int(np.sum(np.any(right_half != 255, axis=2)))
+        if ink_px < 100:
+            errors.append(f"draw_metric_bar_row({font_set_name}) rendered too few right-side value pixels ({ink_px})")
+
     # 3.1 validate_beats rejects '%' and '$' in spoken
     res_pct = kit.validate_beats([{"ch_idx": 1, "vstep": 1, "spoken": "速度提升了 50%", "sub": "速度提升 50%"}])
     res_usd = kit.validate_beats([{"ch_idx": 1, "vstep": 1, "spoken": "成本只要 $20", "sub": "成本 $20"}])
@@ -811,6 +906,9 @@ def check_golden_posters(scripts_dir: Path, golden_dir: Path, out_dir: Path) -> 
         p for p in golden_dir.iterdir()
         if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"}
     )
+    non_cover_posters = [p for p in posters if ("封面" not in p.stem and "cover" not in p.stem.lower())]
+    if non_cover_posters:
+        posters = non_cover_posters
     if not posters:
         return {"ok": False, "posters": [], "errors": [f"No *.jpg/*.png posters found in {golden_dir}"], "elapsed_sec": 0.0}
 

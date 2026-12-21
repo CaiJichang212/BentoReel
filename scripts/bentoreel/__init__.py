@@ -15,6 +15,7 @@ from .theme import (
     format_mmss,                # (sec: float) -> str
     get_sc_font,                # (size: int, bold=True, mono=False) -> FreeTypeFont
     load_1080p_fonts,           # () -> dict[str, FreeTypeFont] (xs/xsb/sm/smb/md/mdb/lg/xl/sub/mono)
+    font_supports_text,         # (font, txt: str) -> bool
     assert_safe_glyphs,         # (txt: str, label="text", font=None) -> None
     assert_inside,              # (child_box, parent_box, pad=8, label="element") -> None
 )
@@ -28,7 +29,7 @@ from .audio import (
     validate_beats,             # (beats: list, max_sub_units=56) -> dict(ok, errors, warnings, tts_script)
     analyze_wav_pauses,         # (wav_path, rms_thresh=0.015, min_pause_sec=0.18) -> (dur_sec, pauses)
     validate_tts_wav,           # (wav_path, script_text, target_cps=4.15, max_drift=0.14) -> dict
-    splice_wav_on_silence,      # (wav_a, t_a_end, wav_b, t_b_start, out_wav, crossfade_ms=20, tail_pad=1.2) -> dict
+    splice_wav_on_silence,      # (wav_a_path, t_a_end, wav_b_path, t_b_start, out_wav_path, crossfade_ms=20, tail_pad=1.2) -> dict
     align_beats_with_pauses,    # (wav_path, beats, tail_pad=1.2, out_padded_wav=None, meta_json_path=None) -> tuple
     export_timeline_meta,       # (meta_json_path, total_dur, chapters, segments, wav_path=None) -> str
     concat_chapter_wavs,        # (chapters, out_wav_path, expected_sr=24000) -> float
@@ -53,7 +54,7 @@ _LAZY_MAP = {
     # .assets — RGBA cleaning, edge-sampled contain/cover frames, asset catalog
     "load_rgba_clean": ".assets",               # (path_or_img, strip_white=False, lum_thresh=242, sat_thresh=14) -> Image
     "sample_edge_bg": ".assets",                # (img) -> (r, g, b)
-    "draw_framed_photo": ".assets",             # (canvas, photo_or_path, box, radius=18, bg_fill=None, source_tag=None, ...)
+    "draw_framed_photo": ".assets",             # (canvas, photo_or_path, box, radius=18, bg_fill=None, ..., source_tag=None, ...)
     "paste_rounded_contain": ".assets",         # alias of draw_framed_photo
     "draw_dual_framed_photos": ".assets",       # (canvas, photo_a, photo_b, box, gap=14, tag_a=None, tag_b=None, ...) -> cols
     "paste_rounded_cover": ".assets",           # (canvas, photo_or_path, box, radius=18, ...)
@@ -68,13 +69,13 @@ _LAZY_MAP = {
     "bake_segments_two_tier": ".pipeline",      # (segments, render_stage_fn, sub_font=None, sub_y=None) -> dict
     "save_video_contact_sheet": ".pipeline",    # (segments, chapters, total_dur, out_png_path, sample_count=9, roi_animator=None) -> str
     "encode_segments_to_mp4": ".pipeline",      # (segments, chapters, full_wav_path, out_mp4_path, total_dur, fps=24, ...) -> str|dict
-    "build_video": ".pipeline",                 # (wav_path, beats, render_stage_fn, out_mp4_path, ...) -> dict
+    "build_video": ".pipeline",                 # (beats, render_stage_fn, wav_path, work_dir, out_mp4, roi_animator=None, ...) -> dict
 }
 
 __all__ = [
     "DEFAULT_W", "DEFAULT_H", "GEEK_TTS_STYLE", "PALETTE", "_BANNED_GLYPHS", "_SAFE_SYMBOLS",
     "normalize_accent", "ease_out_cubic", "ease_in_out_cubic", "format_mmss",
-    "get_sc_font", "load_1080p_fonts", "assert_safe_glyphs", "assert_inside",
+    "get_sc_font", "load_1080p_fonts", "font_supports_text", "assert_safe_glyphs", "assert_inside",
     "layout_vstack", "layout_hstack", "layout_grid", "layout_bento",
     "validate_beats", "analyze_wav_pauses", "validate_tts_wav", "splice_wav_on_silence",
     "align_beats_with_pauses", "export_timeline_meta", "concat_chapter_wavs",

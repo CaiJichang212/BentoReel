@@ -14,7 +14,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2.1"><img src="https://img.shields.io/badge/Version-v2.2.1-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/BentoReel/releases/tag/v2.3"><img src="https://img.shields.io/badge/Version-v2.3-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
     <a href="https://github.com/CaiJichang212/BentoReel/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/BentoReel?style=flat-square&logo=github" alt="GitHub Stars" /></a>
     <a href="https://github.com/CaiJichang212/BentoReel/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/BentoReel?style=flat-square&logo=git" alt="GitHub Forks" /></a>
@@ -43,7 +43,7 @@
 - **On-Demand Routing + 4-Turn Concurrent DAG**: Supports single-deliverable shortcuts (poster-only, poster+GIF, video-only) or full-suite delivery with parallel generative calls, `MUST` quality invariants, and `IF-1`–`IF-6` conditional gates.
 - **Dual-Cue + 2D XY-Cut Adaptive GIF Spotlight Engine**: Automatically detects `3–6+` symmetric or asymmetric cards (`1+2`, `2×2`, `1|2` row-span, `2+3`, `3×2`) plus optional bottom banners; streams directly through an in-memory FFmpeg `rawvideo` pipe (zero temp PNGs) and appends a `[BOX-AUDIT]` contact-sheet verification tile.
 - **7-Module Acyclic DAG Video Engine (`bentoreel`)**:
-  - **Algebraic Zero-Overflow Layout**: `layout_vstack`, `layout_hstack`, `layout_grid`, `layout_bento`, `draw_pill_flow`, and `assert_inside` compute exact coordinates without magic Y-offsets, paired with mixed CJK/English tokenization and font-aware glyph guards.
+  - **Algebraic Zero-Overflow Layout & Anti-Tofu Glyph Gate**: `layout_vstack`, `layout_hstack`, `layout_grid`, `layout_bento`, `draw_pill_flow`, and `assert_inside` compute exact coordinates; `NotoSansCJK` mono priority + `font_supports_text()` cross-platform fallback + `U+FFFF` `.notdef` mask `assert_safe_glyphs()` deterministically block missing-glyph tofu boxes at build time.
   - **Acoustic Alignment & Pre-TTS Gate**: `check-beats` statically blocks untranscribed symbols and banned glyphs; `validate_tts_wav` + symmetric Viterbi DP silence alignment + `1.2s` tail padding eliminate linear duration drift; `splice-wav` patches single lines across silence with `20ms` crossfade.
   - **Two-Tier Caching + Zero-Copy Encoding + 24fps ROI Animation**: Static segments encode via zero-copy frame reuse, while dynamic diagrams attach `roi_animator` / `CairoViewport` with automatic bitrate guardrails (`-crf 20 -maxrate 2M -bufsize 4M`).
 - **Automated End-to-End Verification (`scripts/verify_suite.py`)**: Single-command validation covering 7-module DAG lint, PIL-blocked zero-dependency CLI startup, 5 GIF topologies (`mean_iou = 1.0`), and full 1080p audio/video encoding self-test.
@@ -66,11 +66,11 @@ flowchart LR
 <a id="benchmarks"></a>
 ## ⚡ Before vs. After
 
-| Area | Traditional Scripts / Manual Workflow | BentoReel v2.2 |
+| Area | Traditional Scripts / Manual Workflow | BentoReel v2.3 |
 | :--- | :--- | :--- |
 | **Poster-to-GIF Box Detection** | Hardcoded 2×2 coordinates break on asymmetric or 5-card layouts | Dual-Cue + 2D XY-Cut adapts to `3–6+` cards (`mean_iou = 1.0` across 5 topologies) |
 | **GIF Frame Encoding** | Writes hundreds of temporary PNGs to disk before FFmpeg | 100% in-memory `rawvideo` single-pass pipe + `[BOX-AUDIT]` final tile |
-| **1080p Layout & Typography** | Magic Y-offsets overflow boxes; raw emojis render as `☒` tofu | Algebraic solvers + `assert_safe_glyphs` + vector badges + mixed-CJK wrapping |
+| **1080p Layout & Typography** | Magic Y-offsets overflow; Latin-only mono fonts render CJK as `□` tofu | Algebraic solvers + `NotoMonoCJK` / `font_supports_text` fallback + `.notdef` `assert_safe_glyphs` + vector badges |
 | **Narration & Subtitle Sync** | Character-ratio slicing causes drift; minor fixes need full TTS reruns | Symmetric Viterbi DP silence alignment + `splice-wav` 20ms crossfade patching |
 | **Modularity & Startup** | Monolithic 1,500-line script forces Pillow even for text checks | 7-module acyclic DAG package + lazy `__init__.py` + JSON CLI + `verify_suite.py` |
 
@@ -159,6 +159,7 @@ BentoReel/
 
 | Version | Highlights |
 | :--- | :--- |
+| **[`v2.3`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.3)** | Hardened anti-tofu typography & engineering gates: `NotoSansCJK` mono priority + `font_supports_text()` automatic fallback + `U+FFFF` `.notdef` mask static check; unified `video_chapters_contact_sheet.png` output & adaptive 0/1-based chapter indexing; added `__init__.py` signature parity lint, anti-tofu regression checks, and cover-image filtering to `verify_suite.py`; tightened `SKILL.md` with context-hygiene evidence gate |
 | **[`v2.2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2.1)** | Added official **BentoReel** brand identity kit (`assets/brand/`): Bento-B Play vector symbol, zero-dependency custom-outlined wordmark, Bento Ink `#1C2331` + Reel Vermilion `#E05A3A` palette, full SVG/PNG/Favicon/App Icon exports, interactive presentation board, and brand guidelines; embedded dark/light adaptive logo headers in bilingual READMEs |
 | **[`v2.2`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.2)** | Rebranded to **BentoReel**; renamed the core Python video engine package & CLI from `bento_video_kit` to `bentoreel` (`python3 -m bentoreel`); updated bilingual docs, templates, and architecture lint guards |
 | **[`v2.1`](https://github.com/CaiJichang212/BentoReel/releases/tag/v2.1)** | Modularized the video engine into a 7-module acyclic DAG package (now `bentoreel`) with unified CLI & `episode_template.py`; upgraded GIF engine to Dual-Cue + 2D XY-Cut adaptive `3–6+` card detection; added `verify_suite.py` |

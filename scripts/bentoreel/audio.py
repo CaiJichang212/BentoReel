@@ -386,6 +386,7 @@ def align_beats_with_pauses(wav_path: str, beats: list, tail_pad: float = 1.2,
 
     aligned_segments = []
     chapters_map = {}
+    ch_base = 1 if min(b["ch_idx"] for b in beats) == 0 else 0
     for i, b in enumerate(beats):
         seg = dict(b)
         seg["g0"] = bounds[i]
@@ -395,7 +396,7 @@ def align_beats_with_pauses(wav_path: str, beats: list, tail_pad: float = 1.2,
         if cidx not in chapters_map:
             chapters_map[cidx] = {
                 "ch_idx": cidx,
-                "title": seg.get("ch_title", f"Chapter {cidx + 1}"),
+                "title": seg.get("ch_title", f"Chapter {cidx + ch_base}"),
                 "start": seg["g0"],
                 "end": seg["g1"],
                 "mmss": format_mmss(seg["g0"]),

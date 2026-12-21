@@ -180,6 +180,7 @@ def save_video_contact_sheet(segments: list, chapters: list, total_dur: float,
     sheet = Image.new("RGB", (kw * cols, kh * rows), (255, 255, 255))
     f_badge = get_sc_font(13, mono=True)
     ch_accents = {ch["ch_idx"]: normalize_accent(ch.get("accent", "blue"))[1] for ch in chapters}
+    ch_base = 1 if min(s["ch_idx"] for s in segments) == 0 else 0
 
     for i, sidx in enumerate(idxs):
         seg = segments[sidx]
@@ -194,7 +195,7 @@ def save_video_contact_sheet(segments: list, chapters: list, total_dur: float,
         arr[h - bar_h:h, :prog_x] = ch_accents.get(seg["ch_idx"], PALETTE["blue"][1])
         thumb = Image.fromarray(arr).resize((kw, kh), Image.Resampling.LANCZOS)
         tdraw = ImageDraw.Draw(thumb)
-        lbl = f"#{sidx:02d} C{seg['ch_idx']+1}.S{seg['vstep']} @{format_mmss(seg['g0'])}"
+        lbl = f"#{sidx:02d} C{seg['ch_idx'] + ch_base}.S{seg['vstep']} @{format_mmss(seg['g0'])}"
         lbb = tdraw.textbbox((0, 0), lbl, font=f_badge)
         lw = lbb[2] - lbb[0]
         lh = lbb[3] - lbb[1]
@@ -479,7 +480,7 @@ def build_video(beats: list, render_stage_fn, wav_path: str, work_dir: str, out_
         segments,
         chapters,
         total_dur,
-        os.path.join(work_dir, "contact_sheet.png"),
+        os.path.join(work_dir, "video_chapters_contact_sheet.png"),
         sample_count=sample_count,
         roi_animator=roi_animator,
     )
