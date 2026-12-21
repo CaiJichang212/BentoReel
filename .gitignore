@@ -43,3 +43,14 @@ build/
 # Agent local config
 .agent/
 .agents/
+
+# v3.0 Worktree & Node/Remotion workspace
+.worktrees/
+node_modules/
+.pnpm-store/
+**/dist/
+**/ui-dist/
+episodes/*/deliverables/*.mp4
+episodes/*/audio/*.wav
+episodes/*/.cache/
+
