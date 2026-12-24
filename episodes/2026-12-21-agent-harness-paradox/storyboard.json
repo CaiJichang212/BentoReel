@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "3.0",
+  "episodeId": "2026-12-21-agent-harness-paradox",
+  "title": "大模型越强，Agent Harness 是正收益还是负收益？",
+  "subtitle": "从补偿性脚手架到契约性底座的第一性原理拆解",
+  "thesis": "决定 Agent Harness 随模型变强后收益正负的核心分水岭，在于它是在替模型做微观决策，还是在替模型守住不可逆边界并提供确定性验证反馈。",
+  "cognitiveQuestions": {
+    "surfaceMyth": "大众直觉认为模型越强，外围 Prompt、Workflow 和 Tool Wrapper 等脚手架就越多余，终将被端到端强模型吞噬。",
+    "underlyingConstraint": "把 Harness 正交拆解为补偿性脚手架与契约性基础设施后，前者会限制强模型规划自由度而转负，后者则因调用密度与破坏半径放大而成为超线性正收益杠杆。",
+    "secondOrderBoundary": "越加 Harness 越蠢的失效边界在于过度约束与上下文税，唯有收敛到最小必要约束加高确定性反馈回路才能持续正收益。"
+  },
+  "arc": "A",
+  "fps": 60,
+  "targetDurationSec": 240,
+  "chapters": [
+    {
+      "id": "ch01-surface-myth",
+      "title": "反直觉悖论：加了脚手架，强模型反而变蠢了？",
+      "tone": "dark",
+      "visualMetaphor": "同一份复杂工作流下，弱模型微升而强模型评测分数反而跌破基线",
+      "sceneComponent": "Ch01SurfaceMyth",
+      "durationHintSec": 44,
+      "transition": "fade",
+      "beats": [
+        {
+          "id": "ch01-b01",
+          "spokenText": "最近在很多人工智能工程团队里，正发生着一件极其反直觉的事情。",
+          "screenText": "AI 工程现场的反直觉现象",
+          "anchorWords": ["反直觉"],
+          "emphasis": "kinetic",
+          "sfxKind": "chapter",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        },
+        {
+          "id": "ch01-b02",
+          "spokenText": "当年在弱模型上百试百灵的智能体编排框架，一换上最新的旗舰推理模型，基准测试分数不但没涨，反而掉了下去。",
+          "screenText": "旧框架套上强模型，Benchmark 反而掉分",
+          "anchorWords": ["反而掉了下去"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "focus", "target": "drop-metric", "zoom": 1.3 }
+        },
+        {
+          "id": "ch01-b03",
+          "spokenText": "于是越来越多开发者引用苦涩的教训断言，外围工程脚手架只是弱模型时代的拐杖，模型越强，脚手架就越是纯纯的负收益。",
+          "screenText": "Bitter Lesson 推论：模型越强，Harness 越是负收益？",
+          "anchorWords": ["苦涩的教训"],
+          "emphasis": "normal",
+          "sfxKind": "whoosh",
+          "cameraCue": { "mode": "pan", "zoom": 1.15 }
+        },
+        {
+          "id": "ch01-b04",
+          "spokenText": "但你仔细看看现实，真正能在生产环境跑通长程任务的顶尖编码智能体，外围工程非但没有消失，反而变得比过去更加精密。",
+          "screenText": "悖论：顶尖编码 Agent 外围架构不减反增",
+          "anchorWords": ["编码智能体"],
+          "emphasis": "kinetic",
+          "sfxKind": "glass",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "ch02-orthogonal-split",
+      "title": "正交二分：别把拐杖和刹车混为一谈",
+      "tone": "light",
+      "visualMetaphor": "把笼统的 Agent Harness 一刀劈开：左侧补偿性脚手架（替思考），右侧契约性基础设施（定边界）",
+      "sceneComponent": "Ch02OrthogonalSplit",
+      "durationHintSec": 50,
+      "transition": "slide",
+      "beats": [
+        {
+          "id": "ch02-b01",
+          "spokenText": "为什么会有如此撕裂的体感？答案在于我们把两类本质截然相反的东西，全都塞进了智能体脚手架这同一个名词里。",
+          "screenText": "认知盲区：一个名词混装了两类正交组件",
+          "anchorWords": ["截然相反"],
+          "emphasis": "kinetic",
+          "sfxKind": "chapter",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        },
+        {
+          "id": "ch02-b02",
+          "spokenText": "第一类叫做补偿性脚手架，包括硬编码思考链、写死的状态机路由、以及堆满模板的少样本提示词。",
+          "screenText": "A. 补偿性脚手架：硬编码 CoT · 死板路由 · Few-Shot 补丁",
+          "anchorWords": ["补偿性脚手架"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "focus", "target": "compensatory", "zoom": 1.35 }
+        },
+        {
+          "id": "ch02-b03",
+          "spokenText": "它的底层动机是替弱模型思考，用人类先验把推理路径一帧一帧锁死在轨道上。",
+          "screenText": "本质动机：替模型做微观认知决策",
+          "anchorWords": ["替弱模型思考"],
+          "emphasis": "normal",
+          "sfxKind": "whoosh",
+          "cameraCue": { "mode": "focus", "target": "compensatory-lock", "zoom": 1.4 }
+        },
+        {
+          "id": "ch02-b04",
+          "spokenText": "而第二类叫做契约性基础设施，包括物理沙盒隔离、编译器与单元测试门禁、上下文压缩总线，以及工具并发协议与回滚事务。",
+          "screenText": "B. 契约性底座：沙盒 · AST/单测门禁 · 压缩总线 · 回滚",
+          "anchorWords": ["契约性基础设施"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "focus", "target": "contractual", "zoom": 1.35 }
+        },
+        {
+          "id": "ch02-b05",
+          "spokenText": "前者是给瘸腿病人准备的木头拐杖，后者则是给超级跑车准备的防抱死刹车和高清仪表盘。",
+          "screenText": "分水岭：弱模型拐杖 vs 强模型刹车与仪表盘",
+          "anchorWords": ["防抱死刹车"],
+          "emphasis": "kinetic",
+          "sfxKind": "glass",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "ch03-overconstraint-tax",
+      "title": "退化解剖：过度约束与上下文税如何压垮强模型",
+      "tone": "dark",
+      "visualMetaphor": "强模型原生全局规划流被硬编码 DAG 节点截断，且冗长模板挤占有限上下文窗口",
+      "sceneComponent": "Ch03OverconstraintTax",
+      "durationHintSec": 52,
+      "transition": "wipe",
+      "beats": [
+        {
+          "id": "ch03-b01",
+          "spokenText": "一旦做完这层正交切分，强模型越用越蠢的退化机制就彻底透明了，根源出在补偿性脚手架的三重反噬。",
+          "screenText": "黑盒解剖：补偿性脚手架的三重负收益机制",
+          "anchorWords": ["正交切分"],
+          "emphasis": "kinetic",
+          "sfxKind": "chapter",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        },
+        {
+          "id": "ch03-b02",
+          "spokenText": "第一重叫策略锁死。现代强模型已经能在原生推理中自主规划、试错并回溯，但死板的有向无环图路由强迫它按预设步骤交卷，直接剪掉了更优的全局搜索路径。",
+          "screenText": "1. 策略锁死：静态 DAG 切断模型原生规划与回溯",
+          "anchorWords": ["策略锁死"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "focus", "target": "dag-trap", "zoom": 1.35 }
+        },
+        {
+          "id": "ch03-b03",
+          "spokenText": "第二重叫上下文税。动辄上万词元的僵化角色设定与历史补丁，像高频噪声一样持续挤占注意力预算，真正关键的代码报错与环境约束反而被淹没。",
+          "screenText": "2. 上下文税：万字补丁 Prompt 挤占有效注意力信道",
+          "anchorWords": ["上下文税"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "pan", "zoom": 1.25 }
+        },
+        {
+          "id": "ch03-b04",
+          "spokenText": "第三重叫分布外干扰。当脚手架强迫模型先填一张人类发明的思维表格再调用工具时，原本在隐空间里连贯收敛的推理流被打断，把单步准确率硬生生拖入高熵漂移。",
+          "screenText": "3. 分布外噪声：僵化格式强制打断隐式推理连贯性",
+          "anchorWords": ["分布外干扰"],
+          "emphasis": "normal",
+          "sfxKind": "whoosh",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "ch04-contractual-leverage",
+      "title": "正收益真相：契约性底座如何变成超线性放大器",
+      "tone": "light",
+      "visualMetaphor": "20 步长链无验证准确率指数塌缩至 35.8% vs 编译器/沙盒确定性闭环下的超线性收敛",
+      "sceneComponent": "Ch04ContractualLeverage",
+      "durationHintSec": 54,
+      "transition": "slide",
+      "beats": [
+        {
+          "id": "ch04-b01",
+          "spokenText": "既然拐杖会绊倒强模型，那为什么契约性基础设施不仅不会过时，反而在模型越强时产生越惊人的正收益？",
+          "screenText": "为什么强模型更依赖契约性基础设施？",
+          "anchorWords": ["正收益"],
+          "emphasis": "kinetic",
+          "sfxKind": "chapter",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        },
+        {
+          "id": "ch04-b02",
+          "spokenText": "因为一个冷酷的数学约束不会随智商消失：假设模型单步工具调用准确率高达百分之九十五，在没有外部校验的长链任务里连续走完二十步，端到端成功率依然会塌缩到百分之三十六。",
+          "screenText": "长链乘数定律：95% 单步精度 × 20 步 → 35.8% 成功率",
+          "anchorWords": ["百分之九十五"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "focus", "target": "decay-curve", "zoom": 1.35 }
+        },
+        {
+          "id": "ch04-b03",
+          "spokenText": "更致命的是，强模型在单位时间内发起的工具调用密度与文件修改半径呈指数级放大，没有沙盒隔离与幂等回滚，模型越聪明，把生产环境改崩的速度就越快。",
+          "screenText": "破坏半径放大：能力越强，无沙盒越易高速改崩环境",
+          "anchorWords": ["沙盒隔离"],
+          "emphasis": "normal",
+          "sfxKind": "whoosh",
+          "cameraCue": { "mode": "pan", "zoom": 1.2 }
+        },
+        {
+          "id": "ch04-b04",
+          "spokenText": "而一旦注入抽象语法树检查、编译器报错和单元测试这套确定性反馈闭环，强模型惊人的报错理解力就被彻底激活了。",
+          "screenText": "确定性门禁：AST + 编译器 + 单测激活强模型自愈",
+          "anchorWords": ["抽象语法树"],
+          "emphasis": "callout",
+          "sfxKind": "glass",
+          "cameraCue": { "mode": "focus", "target": "verify-loop", "zoom": 1.3 }
+        },
+        {
+          "id": "ch04-b05",
+          "spokenText": "同样面对一句真实报错，弱模型可能原地死循环，而强模型能在两步之内精准收敛修复，这就是工具确定性与模型智商耦合出来的超线性杠杆。",
+          "screenText": "超线性杠杆：强模型吸收确定性报错，2 步收敛修复",
+          "anchorWords": ["超线性杠杆"],
+          "emphasis": "kinetic",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        }
+      ]
+    },
+    {
+      "id": "ch05-minimal-boundary",
+      "title": "二阶演化法则：收敛到最小必要 Harness",
+      "tone": "dark",
+      "visualMetaphor": "随模型能力 C 演化的双曲线分化：补偿性曲线下穿零轴，契约性曲线突破拐点指数拉升",
+      "sceneComponent": "Ch05MinimalBoundary",
+      "durationHintSec": 48,
+      "transition": "optical-cut",
+      "beats": [
+        {
+          "id": "ch05-b01",
+          "spokenText": "把两条曲线画在以模型能力为横轴的坐标系里，今天所有关于智能体架构的争论都会瞬间迎刃而解。",
+          "screenText": "收益演化相图：模型能力 C vs Harness 净收益 ΔU",
+          "anchorWords": ["两条曲线"],
+          "emphasis": "kinetic",
+          "sfxKind": "chapter",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        },
+        {
+          "id": "ch05-b02",
+          "spokenText": "补偿性脚手架的斜率是负的，模型越强，它越早跌破零轴变成纯负担；契约性基础设施的斜率则是正的，模型越强，它能撬动的复杂任务上限就越高。",
+          "screenText": "二阶微分分化：∂U_comp/∂C < 0，∂U_infra/∂C > 0",
+          "anchorWords": ["跌破零轴"],
+          "emphasis": "callout",
+          "sfxKind": "tactile",
+          "cameraCue": { "mode": "focus", "target": "bifurcation", "zoom": 1.35 }
+        },
+        {
+          "id": "ch05-b03",
+          "spokenText": "唯一需要警惕的失效边界在于任务形态本身：如果任务是纯粹封闭单轮的数学推演，外部回路确实毫无必要；但只要涉及多步不可逆的真实环境交互，最小必要护栏就永远不可或缺。",
+          "screenText": "失效边界：封闭单轮推理无需外环，多步环境交互必留护栏",
+          "anchorWords": ["失效边界"],
+          "emphasis": "normal",
+          "sfxKind": "whoosh",
+          "cameraCue": { "mode": "pan", "zoom": 1.2 }
+        },
+        {
+          "id": "ch05-b04",
+          "spokenText": "所以面向下一代大模型，工程师只有一条黄金法则：删掉所有替模型思考的流程拐杖，只留下能用代码强校验的沙盒边界、压缩总线与即时真相反馈。",
+          "screenText": "工程黄金法则：删掉思考拐杖，只留沙盒与确定性真相反馈",
+          "anchorWords": ["黄金法则"],
+          "emphasis": "kinetic",
+          "sfxKind": "glass",
+          "cameraCue": { "mode": "wide", "zoom": 1.0 }
+        }
+      ]
+    }
+  ]
+}

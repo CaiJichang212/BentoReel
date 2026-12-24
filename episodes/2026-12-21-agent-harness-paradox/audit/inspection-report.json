@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "episodeDir": "episodes/2026-12-21-agent-harness-paradox",
+  "episodeId": "2026-12-21-agent-harness-paradox",
+  "astViolations": [],
+  "domViolations": [],
+  "coverSafeAreaViolations": [],
+  "contactSheetPath": "episodes/2026-12-21-agent-harness-paradox/audit/video_audit_contact_sheet.png",
+  "reportPath": "episodes/2026-12-21-agent-harness-paradox/audit/inspection-report.json",
+  "inspectedFrameCount": 39,
+  "sampledFrames": [
+    {
+      "frame": 15,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · entry",
+      "mmss": "00:00",
+      "reason": "chapter-entry"
+    },
+    {
+      "frame": 262,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · 反直觉",
+      "mmss": "00:04",
+      "reason": "anchor:ch01-surface-myth:反直觉, anchor:反直觉"
+    },
+    {
+      "frame": 836,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · 反而掉了下去",
+      "mmss": "00:13",
+      "reason": "anchor:ch01-surface-myth:反而掉了下去, anchor:反而掉了下去"
+    },
+    {
+      "frame": 1058,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · 苦涩的教训",
+      "mmss": "00:17",
+      "reason": "anchor:ch01-surface-myth:苦涩的教训, anchor:苦涩的教训"
+    },
+    {
+      "frame": 1131,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · mid",
+      "mmss": "00:18",
+      "reason": "chapter-mid"
+    },
+    {
+      "frame": 1910,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · 编码智能体",
+      "mmss": "00:31",
+      "reason": "anchor:ch01-surface-myth:编码智能体, anchor:编码智能体"
+    },
+    {
+      "frame": 2247,
+      "chapterId": "ch01-surface-myth",
+      "label": "ch01-surface-myth · exit",
+      "mmss": "00:37",
+      "reason": "chapter-exit"
+    },
+    {
+      "frame": 2278,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · entry",
+      "mmss": "00:37",
+      "reason": "chapter-entry"
+    },
+    {
+      "frame": 2528,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · 截然相反",
+      "mmss": "00:42",
+      "reason": "anchor:ch02-orthogonal-split:截然相反, anchor:截然相反"
+    },
+    {
+      "frame": 2879,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · 补偿性脚手架",
+      "mmss": "00:47",
+      "reason": "anchor:ch02-orthogonal-split:补偿性脚手架, anchor:补偿性脚手架"
+    },
+    {
+      "frame": 3416,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · 替弱模型思考",
+      "mmss": "00:56",
+      "reason": "anchor:ch02-orthogonal-split:替弱模型思考, anchor:替弱模型思考"
+    },
+    {
+      "frame": 3586,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · mid",
+      "mmss": "00:59",
+      "reason": "chapter-mid"
+    },
+    {
+      "frame": 3828,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · 契约性基础设施",
+      "mmss": "01:03",
+      "reason": "anchor:ch02-orthogonal-split:契约性基础设施, anchor:契约性基础设施"
+    },
+    {
+      "frame": 4746,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · 防抱死刹车",
+      "mmss": "01:19",
+      "reason": "anchor:ch02-orthogonal-split:防抱死刹车, anchor:防抱死刹车"
+    },
+    {
+      "frame": 4893,
+      "chapterId": "ch02-orthogonal-split",
+      "label": "ch02-orthogonal-split · exit",
+      "mmss": "01:21",
+      "reason": "chapter-exit"
+    },
+    {
+      "frame": 4924,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · entry",
+      "mmss": "01:22",
+      "reason": "chapter-entry"
+    },
+    {
+      "frame": 4983,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · 正交切分",
+      "mmss": "01:23",
+      "reason": "anchor:ch03-overconstraint-tax:正交切分, anchor:正交切分"
+    },
+    {
+      "frame": 5490,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · 策略锁死",
+      "mmss": "01:31",
+      "reason": "anchor:ch03-overconstraint-tax:策略锁死, anchor:策略锁死"
+    },
+    {
+      "frame": 6327,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · 上下文税",
+      "mmss": "01:45",
+      "reason": "anchor:ch03-overconstraint-tax:上下文税, anchor:上下文税"
+    },
+    {
+      "frame": 6443,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · mid",
+      "mmss": "01:47",
+      "reason": "chapter-mid"
+    },
+    {
+      "frame": 7113,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · 分布外干扰",
+      "mmss": "01:58",
+      "reason": "anchor:ch03-overconstraint-tax:分布外干扰, anchor:分布外干扰"
+    },
+    {
+      "frame": 7962,
+      "chapterId": "ch03-overconstraint-tax",
+      "label": "ch03-overconstraint-tax · exit",
+      "mmss": "02:12",
+      "reason": "chapter-exit"
+    },
+    {
+      "frame": 7993,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · entry",
+      "mmss": "02:13",
+      "reason": "chapter-entry"
+    },
+    {
+      "frame": 8484,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · 正收益",
+      "mmss": "02:21",
+      "reason": "anchor:ch04-contractual-leverage:正收益, anchor:正收益"
+    },
+    {
+      "frame": 8890,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · 百分之九十五",
+      "mmss": "02:28",
+      "reason": "anchor:ch04-contractual-leverage:百分之九十五, anchor:百分之九十五"
+    },
+    {
+      "frame": 9798,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · mid",
+      "mmss": "02:43",
+      "reason": "chapter-mid"
+    },
+    {
+      "frame": 9872,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · 沙盒隔离",
+      "mmss": "02:44",
+      "reason": "anchor:ch04-contractual-leverage:沙盒隔离, anchor:沙盒隔离"
+    },
+    {
+      "frame": 10285,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · 抽象语法树",
+      "mmss": "02:51",
+      "reason": "anchor:ch04-contractual-leverage:抽象语法树, anchor:抽象语法树"
+    },
+    {
+      "frame": 11527,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · 超线性杠杆",
+      "mmss": "03:12",
+      "reason": "anchor:ch04-contractual-leverage:超线性杠杆, anchor:超线性杠杆"
+    },
+    {
+      "frame": 11603,
+      "chapterId": "ch04-contractual-leverage",
+      "label": "ch04-contractual-leverage · exit",
+      "mmss": "03:13",
+      "reason": "chapter-exit"
+    },
+    {
+      "frame": 11630,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · 两条曲线",
+      "mmss": "03:13",
+      "reason": "anchor:ch05-minimal-boundary:两条曲线, anchor:两条曲线"
+    },
+    {
+      "frame": 11634,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · entry",
+      "mmss": "03:13",
+      "reason": "chapter-entry"
+    },
+    {
+      "frame": 12348,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · 跌破零轴",
+      "mmss": "03:25",
+      "reason": "anchor:ch05-minimal-boundary:跌破零轴, anchor:跌破零轴"
+    },
+    {
+      "frame": 12978,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · 失效边界",
+      "mmss": "03:36",
+      "reason": "anchor:ch05-minimal-boundary:失效边界, anchor:失效边界"
+    },
+    {
+      "frame": 13138,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · mid",
+      "mmss": "03:38",
+      "reason": "chapter-mid"
+    },
+    {
+      "frame": 14015,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · 黄金法则",
+      "mmss": "03:53",
+      "reason": "anchor:ch05-minimal-boundary:黄金法则, anchor:黄金法则"
+    },
+    {
+      "frame": 14642,
+      "chapterId": "ch05-minimal-boundary",
+      "label": "ch05-minimal-boundary · exit",
+      "mmss": "04:04",
+      "reason": "chapter-exit"
+    }
+  ],
+  "warnings": []
+}

@@ -7,6 +7,6 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "verify": "pnpm exec tsx scripts/verify_suite.ts"
+    "verify": "pnpm --filter @bentoreel/mcp-server exec tsx ../scripts/verify_suite.ts"
   }
 }

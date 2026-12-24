@@ -1,0 +1,13 @@
+{
+  "backgroundImageSrc": "assets/cover-backdrop.png",
+  "categoryPill": "AGENT ARCHITECTURE · 第一性原理",
+  "headlineLine1": "强模型加 Harness 为何掉分？",
+  "headlineLine2": "拆透拐杖与底座 看清正负拐点",
+  "highlightToken": "正负拐点",
+  "focalCard": {
+    "title": "20 步无验证长链成功率",
+    "metric": "35.8%",
+    "subtitle": "95% 单步精度下的指数塌缩"
+  },
+  "tone": "dark"
+}

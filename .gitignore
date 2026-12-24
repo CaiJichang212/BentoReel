@@ -36,6 +36,8 @@ temp/
 *.zip
 *.mp4
 *.wav
+!engine/assets/sfx/*.wav
+!engine/assets/bgm/*.wav
 output/
 dist/
 build/

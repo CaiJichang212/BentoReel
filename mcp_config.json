@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bentoreel": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/mcp-server/dist/index.js", "--data-dir=${PLUGIN_DATA}"]
+    }
+  }
+}

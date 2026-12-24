@@ -1,0 +1,12 @@
+{
+  "name": "bentoreel",
+  "displayName": "BentoReel (格映)",
+  "version": "3.0.0",
+  "description": "Flagship 16:9 thesis-driven explainer video studio powered by Remotion 4.x, dark/light editorial primitives, word-synced TTS/SFX/auto-ducked BGM, deterministic AST/DOM QA, and an interactive sidebar Player MCP App.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "围绕这个深度选题先完成认知穿透三问立论与双态分镜，确认后制作 16:9 旗舰解读视频",
+    "检查口播稿并运行多驱动 TTS 配音与字词级定轴，生成 timeline.json 和微音效混音工程",
+    "执行 AST 与无头浏览器 DOM 越界质检，在侧边栏 Player 中按帧审片并压制 1080p 成片与 B 站双封面"
+  ]
+}
